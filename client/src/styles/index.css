@@ -1,0 +1,346 @@
+/* ==========================================================================
+   Udbhavasutra — Application Stylesheet (Light & Dark Themes)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap');
+
+@import "tailwindcss";
+/* --------------------------------------------------------------------------
+   1. Theme-Invariant Tokens (Typography, Spacing, Shape, Motion)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Font Stacks */
+  --f-display: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+  --f-serif: 'Source Serif 4', Georgia, serif;
+  --f-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --f-deva: 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', serif;
+
+  /* Invariant Obsidian Stage */
+  --obsidian: #090807;
+
+  /* Spacing & Layout Scale */
+  --gutter-xs: 6px;
+  --gutter-sm: 10px;
+  --gutter-md: 12px;
+  --gutter-lg: 20px;
+  --gutter-xl: 28px;
+  --section: 40px;
+  --page-bottom: 96px;
+  --maxw: 1720px;
+  --nav-bar: 60px;
+  --drawer-w: min(460px, 100vw);
+
+  /* Radii */
+  --r-xs: 1px;
+  --r: 2px;
+  --r-md: 10px;
+  --r-full: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-draw: cubic-bezier(0.6, 0.1, 0.2, 1);
+  --dur-state: 150ms;
+  --dur-surface: 220ms;
+  --dur-drawer: 340ms;
+  --dur-hero: 700ms;
+  --dur-constellation: 1400ms;
+  --dur-cosmos: 2400ms;
+}
+
+/* --------------------------------------------------------------------------
+   2. Light Mode — Warm Parchment (:root default & [data-theme="light"])
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Grounds & Surfaces */
+  --bg: #f1ebdf;
+  --bg-2: #ebe4d6;
+  --surface: #f8f4ec;
+  --surface-2: #efe8db;
+  --surface-3: #e5dccb;
+
+  /* Text Hierarchy */
+  --text: #1c1813;
+  --text-hero: #1c1813;
+  --text-what: #2a241c;
+  --text-2: #463e33;
+  --text-3: #716756;
+  --text-4: #a39883;
+
+  /* Accents & Semantic Roles */
+  --primary: #8e6a24;
+  --on-primary: #f7f4ed;
+  --gilt: #8e6a24;
+  --gilt-2: #6f5016;
+  --vermilion: #ad4426;
+  --causal: #ad4426;
+  --review: #a7701a;
+  --structural: #6b7780;
+  --bridge: #8e6a24;
+  --semantic: #3f6f5c;
+
+  /* Translucent Hairlines & Tints */
+  --line: rgba(40, 32, 20, 0.08);
+  --line-2: rgba(40, 32, 20, 0.15);
+  --line-3: rgba(40, 32, 20, 0.28);
+  --gilt-soft: rgba(142, 106, 36, 0.1);
+  --gilt-line: rgba(142, 106, 36, 0.45);
+  --vermilion-soft: rgba(173, 68, 38, 0.1);
+
+  /* Knowledge Graph Entity Tokens */
+  --k-person: #3a3026;
+  --k-group: #4f6e3a;
+  --k-lineage: #7d4f6a;
+  --k-place: #2f6580;
+  --k-object: #3b7360;
+  --k-concept: #5a4aa0;
+  --k-event: #8a6020;
+  --k-text: #8e6a24;
+  --k-story: #8f5a3c;
+  --k-practice: #2f7768;
+  --k-hub: #8e6a24;
+  --k-other: #6d6553;
+
+  /* Floating Overlay Shadow */
+  --shadow: 0 30px 70px -40px rgba(60, 40, 10, 0.35), 0 1px 6px -2px rgba(60, 40, 10, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   3. Dark Mode — Obsidian & Gilt (.dark & [data-theme="dark"])
+   -------------------------------------------------------------------------- */
+.dark,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Grounds & Surfaces */
+  --bg: #0b0a08;
+  --bg-2: #100e0b;
+  --surface: #15130f;
+  --surface-2: #1c1914;
+  --surface-3: #25211a;
+
+  /* Text Hierarchy */
+  --text: #ece4d1;
+  --text-hero: #f3ead6;
+  --text-what: #e8dfca;
+  --text-2: #c3b9a4;
+  --text-3: #8f8775;
+  --text-4: #5f594d;
+
+  /* Accents & Semantic Roles */
+  --primary: #c9a45c;
+  --on-primary: #0b0a08;
+  --gilt: #c9a45c;
+  --gilt-2: #e3c584;
+  --vermilion: #d2643f;
+  --causal: #d2643f;
+  --review: #d9a24a;
+  --structural: #7e8a92;
+  --bridge: #c9a45c;
+  --semantic: #8fb5a3;
+
+  /* Translucent Hairlines & Tints */
+  --line: rgba(232, 221, 196, 0.075);
+  --line-2: rgba(232, 221, 196, 0.14);
+  --line-3: rgba(232, 221, 196, 0.26);
+  --gilt-soft: rgba(201, 164, 92, 0.12);
+  --gilt-line: rgba(201, 164, 92, 0.45);
+  --vermilion-soft: rgba(210, 100, 63, 0.13);
+
+  /* Knowledge Graph Entity Tokens */
+  --k-person: #e6dccb;
+  --k-group: #a8c28f;
+  --k-lineage: #c7a3b8;
+  --k-place: #8fb6c9;
+  --k-object: #9fc7b5;
+  --k-concept: #b4a3e3;
+  --k-event: #d9b47a;
+  --k-text: #c9a45c;
+  --k-story: #e0b9a0;
+  --k-practice: #a3d2c8;
+  --k-hub: #e3c584;
+  --k-other: #9a927f;
+
+  /* Floating Overlay Shadow */
+  --shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9), 0 2px 10px -2px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   4. Base Document & Accessibility Defaults
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--f-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--f-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  transition: background-color var(--dur-surface) var(--ease-out),
+              color var(--dur-surface) var(--ease-out);
+}
+
+::selection {
+  background-color: var(--surface-3);
+  color: var(--text-hero);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--primary);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Typography & Editorial Primitives
+   -------------------------------------------------------------------------- */
+.font-display {
+  font-family: var(--f-display);
+}
+
+.font-serif {
+  font-family: var(--f-serif);
+}
+
+.font-mono {
+  font-family: var(--f-mono);
+}
+
+.font-deva {
+  font-family: var(--f-deva);
+}
+
+.eyebrow {
+  font-family: var(--f-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.num {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.locus {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: var(--r);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface-2);
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  border-radius: var(--r);
+  border: 1px solid var(--line-2);
+  background-color: var(--bg-2);
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-3);
+}
+
+/* --------------------------------------------------------------------------
+   6. Surfaces, Bookplates & Interactive Controls
+   -------------------------------------------------------------------------- */
+.plate {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+}
+
+.plate.bookplate::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  pointer-events: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--r);
+  border: 1px solid var(--line-2);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--f-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--dur-state) ease,
+              border-color var(--dur-state) ease,
+              color var(--dur-state) ease;
+}
+
+.btn:hover {
+  border-color: var(--primary);
+}
+
+.btn.solid {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn.solid:hover {
+  border-color: var(--gilt-2);
+  background-color: var(--gilt-2);
+}
+
+/* --------------------------------------------------------------------------
+   7. Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

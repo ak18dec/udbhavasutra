@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="64" height="64" fill="none" role="img" aria-label="Udbhavasutra favicon">
+  <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5" fill="#0B0A08" stroke="#C9A45C" stroke-opacity="0.45" stroke-width="0.75" />
+  <g stroke="#C9A45C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 12V5m0 7 6-4m-6 4-6-4m6 4v7m0-7 6 4m-6-4-6 4" />
+    <circle cx="12" cy="4" r="2" fill="#0B0A08" />
+    <circle cx="5" cy="8" r="2" fill="#0B0A08" />
+    <circle cx="19" cy="8" r="2" fill="#0B0A08" />
+    <circle cx="12" cy="20" r="2" fill="#0B0A08" />
+    <circle cx="5" cy="17" r="2" fill="#0B0A08" />
+    <circle cx="19" cy="17" r="2" fill="#0B0A08" />
+    <circle cx="12" cy="12" r="2" fill="#E3C584" />
+  </g>
+</svg>
