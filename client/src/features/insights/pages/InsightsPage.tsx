@@ -1,4 +1,4 @@
-import AppShell from '../../../layouts/AppShell'
+import AppLayout from '../../../layouts/AppLayout'
 import './insights.css'
 
 const insights = [
@@ -9,7 +9,7 @@ const insights = [
 
 function InsightsPage() {
   return (
-    <AppShell active="insights">
+    <AppLayout active="insights">
       <div className="insights-page">
         <header className="page-heading"><div><span className="eyebrow">Family Intelligence</span><h1>Discoveries in your archive</h1></div><button className="btn">Recalculate insights</button></header>
         <section className="insight-filter"><button className="active">All discoveries <b>12</b></button><button>Verified <b>4</b></button><button>Observations <b>5</b></button><button>Hypotheses <b>3</b></button></section>
@@ -17,7 +17,7 @@ function InsightsPage() {
           {insights.map(([num,type,title,body,meta])=><article className="insight-card plate" key={title}><div className="insight-card__top"><span>{num}</span><em>{type}</em></div><h2>{title}</h2><p>{body}</p><div className="insight-card__foot"><span>{meta}</span><a href="/explorer">Explore <b>→</b></a></div></article>)}
         </div>
       </div>
-    </AppShell>
+    </AppLayout>
   )
 }
 

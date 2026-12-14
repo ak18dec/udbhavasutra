@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
-import AppShell from '../../../layouts/AppShell'
-import { familyMembers, type FamilyMember } from './peopleData'
-import './directory.css'
+import AppLayout from '../../../layouts/AppLayout'
+import { familyMembers, type FamilyMember } from '../data/peopleData'
+import '../styles/directory.css'
 
 const segments = [
   { id: 'all', label: 'All', count: 48 },
@@ -66,7 +66,7 @@ function DirectoryPage() {
   }, [generation, provenance, query, segment])
 
   return (
-    <AppShell active="directory">
+    <AppLayout active="directory">
       <main className="directory-page">
         <div className="directory-workspace">
           <section className="directory-heading">
@@ -163,7 +163,7 @@ function DirectoryPage() {
           </footer>
         </div>
       </main>
-    </AppShell>
+    </AppLayout>
   )
 }
 

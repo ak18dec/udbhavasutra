@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import AppShell from '../../../layouts/AppShell'
+import AppLayout from '../../../layouts/AppLayout'
 import './connections.css'
 
 const personOptions = [
@@ -68,7 +68,7 @@ function ConnectionsPage() {
     || (personA === 'Devika Rao' && personB === 'Aarav Deshmukh')
 
   return (
-    <AppShell active="connections">
+    <AppLayout active="connections">
       <main className="connections-page">
         <div className="connections-workspace">
           <section className="connections-intro">
@@ -192,7 +192,7 @@ function ConnectionsPage() {
           )}
         </div>
       </main>
-    </AppShell>
+    </AppLayout>
   )
 }
 

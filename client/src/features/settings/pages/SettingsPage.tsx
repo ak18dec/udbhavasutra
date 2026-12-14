@@ -1,4 +1,4 @@
-import AppShell from '../../../layouts/AppShell'
+import AppLayout from '../../../layouts/AppLayout'
 import './settings.css'
 
 const accessPolicies = [
@@ -30,7 +30,7 @@ const accessPolicies = [
 
 function SettingsPage() {
   return (
-    <AppShell active="settings">
+    <AppLayout active="settings">
       <div className="settings-page">
         <div className="settings-privacy">
           <section className="settings-identity plate" aria-labelledby="settings-identity-title">
@@ -91,7 +91,7 @@ function SettingsPage() {
           </nav>
         </footer>
       </div>
-    </AppShell>
+    </AppLayout>
   )
 }
 

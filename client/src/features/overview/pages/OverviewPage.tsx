@@ -1,4 +1,4 @@
-import AppShell from '../../../layouts/AppShell'
+import AppLayout from '../../../layouts/AppLayout'
 import './overview.css'
 
 const metrics = [
@@ -64,7 +64,7 @@ function LineagePreview() {
 
 function OverviewPage() {
   return (
-    <AppShell active="overview">
+    <AppLayout active="overview">
       <div className="overview-page">
         <main className="overview-dashboard">
           <section className="overview-welcome">
@@ -149,7 +149,7 @@ function OverviewPage() {
           </section>
         </main>
       </div>
-    </AppShell>
+    </AppLayout>
   )
 }
 

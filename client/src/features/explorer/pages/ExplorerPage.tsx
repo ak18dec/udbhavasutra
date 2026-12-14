@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent } from 'react'
-import AppShell from '../../../layouts/AppShell'
+import AppLayout from '../../../layouts/AppLayout'
 import './explorer.css'
 
 const people = [
@@ -95,7 +95,7 @@ function ExplorerPage() {
   }
 
   return (
-    <AppShell active="explorer">
+    <AppLayout active="explorer">
       <main className="explorer-page">
         <div className="explorer-workspace">
           <section className="explorer-viewbar" aria-label="Graph view and relationship filters">
@@ -253,7 +253,7 @@ function ExplorerPage() {
           </div>
         </div>
       </main>
-    </AppShell>
+    </AppLayout>
   )
 }
 

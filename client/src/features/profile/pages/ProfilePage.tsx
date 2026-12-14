@@ -1,4 +1,4 @@
-import AppShell from '../../../layouts/AppShell'
+import AppLayout from '../../../layouts/AppLayout'
 import './profile.css'
 
 const profileSections = [
@@ -21,7 +21,7 @@ const familyMembers = [
 
 function ProfilePage() {
   return (
-    <AppShell active="profile">
+    <AppLayout active="profile">
       <main className="personal-profile">
         <section className="personal-profile__header plate">
           <div className="personal-profile__identity">
@@ -129,7 +129,7 @@ function ProfilePage() {
           </div>
         </div>
       </main>
-    </AppShell>
+    </AppLayout>
   )
 }
 

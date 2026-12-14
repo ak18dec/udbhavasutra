@@ -1,9 +1,9 @@
-import AppShell from '../../../layouts/AppShell'
+import AppLayout from '../../../layouts/AppLayout'
 import './health.css'
 
 function HealthPage() {
   return (
-    <AppShell active="health">
+    <AppLayout active="health">
       <div className="health-page">
         <header className="page-heading"><div><span className="eyebrow">Family Health Intelligence</span><h1>Health across generations</h1></div><button className="btn">Manage records</button></header>
         <section className="health-metrics"><article><span>Documented conditions</span><strong>5</strong><small>Across 18 members</small></article><article><span>Clinical records</span><strong>24</strong><small>8 awaiting review</small></article><article><span>Hereditary findings</span><strong>3</strong><small>Not diagnostic</small></article><article><span>Blood group coverage</span><strong>71%</strong><small>91 of 128 members</small></article></section>
@@ -22,7 +22,7 @@ function HealthPage() {
         </div>
         <section className="health-disclaimer plate"><span>i</span><p><strong>Important</strong> Family patterns are observations, not medical diagnoses or predictions. Confirm findings with a qualified healthcare professional.</p></section>
       </div>
-    </AppShell>
+    </AppLayout>
   )
 }
 

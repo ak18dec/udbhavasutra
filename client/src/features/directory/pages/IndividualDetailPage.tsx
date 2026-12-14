@@ -1,6 +1,6 @@
-import AppShell from '../../../layouts/AppShell'
-import { familyMembers, type FamilyMember } from './peopleData'
-import './individual-detail.css'
+import AppLayout from '../../../layouts/AppLayout'
+import { familyMembers, type FamilyMember } from '../data/peopleData'
+import '../styles/individual-detail.css'
 
 const egoPositions = [
   { x: 160, y: 30 },
@@ -41,19 +41,19 @@ function IndividualDetailPage() {
 
   if (!person) {
     return (
-      <AppShell active="directory">
+      <AppLayout active="directory">
         <main className="individual-detail individual-detail--not-found">
           <span className="eyebrow">Family Archive</span>
           <h1>Individual not found</h1>
           <p>This person may have been removed or the profile link is invalid.</p>
           <a className="btn solid" href="/directory">Return to directory</a>
         </main>
-      </AppShell>
+      </AppLayout>
     )
   }
 
   return (
-    <AppShell active="directory">
+    <AppLayout active="directory">
       <main className="individual-detail">
         <div className="individual-detail__workspace">
           <a className="individual-detail__back" href="/directory">← People Directory</a>
@@ -144,7 +144,7 @@ function IndividualDetailPage() {
           </div>
         </div>
       </main>
-    </AppShell>
+    </AppLayout>
   )
 }
 
