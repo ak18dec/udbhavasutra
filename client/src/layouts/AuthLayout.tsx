@@ -1,18 +1,15 @@
-import type { ReactNode } from 'react'
+
+import { Link, Outlet } from 'react-router'
 import { useTheme } from '../app/providers/AppProviders'
 import './auth.css'
 
-type AuthLayoutProps = {
-  children: ReactNode
-}
-
-function AuthLayout({ children }: AuthLayoutProps) {
+export function AuthLayout() {
   const { theme } = useTheme()
 
   return (
     <div className="auth-page" data-theme={theme}>
       <header className="auth-header">
-        <a className="brand" href="/" aria-label="Udbhavasutra home">
+        <Link className="brand" to="/" aria-label="Udbhavasutra home">
           <span className="brand__mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M12 12V5m0 7 6-4m-6 4-6-4m6 4v7m0-7 6 4m-6-4-6 4" />
@@ -26,14 +23,14 @@ function AuthLayout({ children }: AuthLayoutProps) {
             </svg>
           </span>
           <span>Udbhavasutra</span>
-        </a>
-        <a className="auth-header__back" href="/">
+        </Link>
+
+        <Link className="auth-header__back" to="/">
           <span aria-hidden="true">←</span> Back to Landing
-        </a>
+        </Link>
       </header>
-      {children}
+
+      <Outlet />
     </div>
   )
 }
-
-export default AuthLayout

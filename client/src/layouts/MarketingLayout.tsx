@@ -1,9 +1,5 @@
-import type { ReactNode } from 'react'
+import { Link, Outlet } from 'react-router'
 import { useTheme } from '../app/providers/AppProviders'
-
-type MarketingLayoutProps = {
-  children: ReactNode
-}
 
 const navigation = [
   { label: 'Our Vision', href: '#vision' },
@@ -12,7 +8,7 @@ const navigation = [
   { label: 'About', href: '#stories' },
 ]
 
-function MarketingLayout({ children }: MarketingLayoutProps) {
+export function MarketingLayout() {
   const { theme, toggleTheme } = useTheme()
 
   return (
@@ -52,19 +48,20 @@ function MarketingLayout({ children }: MarketingLayoutProps) {
               title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             >
               <span aria-hidden="true">{theme === 'dark' ? '☼' : '◐'}</span>
-              {/* <span className="theme-toggle__label">{theme === 'dark' ? 'Light' : 'Dark'}</span> */}
             </button>
-            <a className="sign-in-link" href="/login">
+            <Link className="sign-in-link" to="/login">
               Sign In
-            </a>
-            <a className="button button--primary button--header" href="/onboarding">
+            </Link>
+            
+            <Link className="button button--primary button--header" to="/onboarding">
               Start Your Family Story
-            </a>
+            </Link>
+          
           </div>
         </div>
       </header>
 
-      {children}
+      <Outlet />
 
       <footer className="site-footer">
         <div className="site-footer__inner">
@@ -90,5 +87,3 @@ function MarketingLayout({ children }: MarketingLayoutProps) {
     </div>
   )
 }
-
-export default MarketingLayout
