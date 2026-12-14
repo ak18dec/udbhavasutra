@@ -1,10 +1,11 @@
+import { RouterProvider } from 'react-router/dom'
 import AppProviders from './providers/AppProviders'
-import AppRouter from './router'
+import { router } from './router'
 
 function App() {
   return (
     <AppProviders>
-      <AppRouter />
+      <RouterProvider router={router} />
     </AppProviders>
   )
 }

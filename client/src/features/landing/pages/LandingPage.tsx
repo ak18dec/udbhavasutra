@@ -244,7 +244,7 @@ function FeaturePreview({ type }: { type: string }) {
   )
 }
 
-function LandingPage() {
+export function LandingPage() {
   return (
     <main id="top">
       <section className="hero section-wrap">
@@ -362,5 +362,3 @@ function LandingPage() {
     </main>
   )
 }
-
-export default LandingPage

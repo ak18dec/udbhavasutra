@@ -84,3 +84,7 @@
   .profile-empty { align-items:flex-start; flex-wrap:wrap; }
   .profile-empty button { margin-left:32px; }
 }
+
+.profile-record {
+  scroll-margin-top: 100px;
+}
