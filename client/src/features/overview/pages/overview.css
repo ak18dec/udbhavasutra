@@ -1,4 +1,4 @@
-@import '../../../layouts/app-pages.css';
+@import '../../../styles/app-pages.css';
 
 .overview-dashboard { max-width:1420px; display:flex; flex-direction:column; gap:26px; margin:0 auto; padding:28px; }
 .overview-welcome { min-height:104px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:0 0 22px; border-bottom:1px solid var(--line-2); }

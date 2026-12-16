@@ -1,4 +1,4 @@
-@import '../../../layouts/app-pages.css';
+@import '../../../styles/app-pages.css';
 
 .personal-profile { max-width:1420px; display:flex; flex-direction:column; gap:22px; margin:0 auto; padding:24px 28px 42px; }
 .personal-profile__header { min-height:142px; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px; }

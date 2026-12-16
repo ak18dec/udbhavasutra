@@ -1,4 +1,4 @@
-@import '../../../layouts/app-pages.css';
+@import '../../../styles/app-pages.css';
 
 .directory-page { min-height:calc(100vh - 62px); }
 .directory-workspace { max-width:1420px; display:flex; flex-direction:column; gap:18px; margin:0 auto; padding:30px 28px 42px; }

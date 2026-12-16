@@ -1,3 +1,5 @@
+/* application shell, topbar, navigation, buttons, avatars and global search styles. */
+
 .app-shell { min-height:100vh; background:var(--bg); color:var(--text); }
 .app-main { min-width:0; }
 .app-topbar { position:sticky; top:0; z-index:20; height:62px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px; padding:0 24px; border-bottom:1px solid var(--line-2); background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(14px); }

@@ -1,7 +1,7 @@
 
 import { Link, Outlet } from 'react-router'
 import { useTheme } from '../app/providers/AppProviders'
-import './auth.css'
+import '../styles/auth.css'
 
 export function AuthLayout() {
   const { theme } = useTheme()

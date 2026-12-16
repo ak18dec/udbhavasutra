@@ -1,3 +1,4 @@
+/* page-level application styles */
 .page-heading { height:86px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; border-bottom:1px solid var(--line); }
 .page-heading h1 { margin:4px 0 0; font:600 28px/1.1 var(--f-display); }.page-heading .btn { height:36px }
 .section-heading-row { display:flex; align-items:center; justify-content:space-between }.section-heading-row h2 { margin:4px 0 0;font:600 20px var(--f-display) }.section-heading-row>a {color:var(--primary);font-size:11px;text-decoration:none}
