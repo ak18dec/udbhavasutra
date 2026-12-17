@@ -88,7 +88,7 @@ export default function AppSidebar() {
   }
 
   return (
-    <Sidebar collapsible="icon" variant="inset">
+    <Sidebar collapsible="icon">
       <SidebarHeader className="h-16 justify-center">
         <AppBrand />
       </SidebarHeader>

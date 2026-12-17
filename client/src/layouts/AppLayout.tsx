@@ -79,17 +79,15 @@ export function AppLayout() {
           '--sidebar-width-icon': '3.0rem',
         } as CSSProperties
       }
+      className="h-svh min-h-0 overflow-hidden"
     >
       <AppSidebar />
 
-      <SidebarInset className="min-w-0">
-        <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur supports-backdrop-filter:bg-background/80">
+      <SidebarInset className="min-w-0 min-h-0 overflow-hidden">
+        <header className="relative top-0 z-40 flex h-14 shrink-0 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur supports-backdrop-filter:bg-background/80">
           <SidebarTrigger className="-ml-1" />
 
-          <Separator
-            orientation="vertical"
-            className="mr-1 h-5"
-          />
+          <Separator orientation="vertical" className="mx-1 h-4 self-center!" />
 
           <Breadcrumb className="min-w-0 flex-1">
             <BreadcrumbList>
@@ -100,24 +98,11 @@ export function AppLayout() {
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
-
-          {/* <AppTopbarActions
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            onOpenSearch={() => setSearchOpen(true)}
-          /> */}
         </header>
 
-        <div className="flex min-h-0 flex-1 flex-col">
-          <div className="w-full flex-1">
-            <Outlet />
-          </div>
-        </div>
-
-        {/* <GlobalSearch
-          open={searchOpen}
-          onClose={() => setSearchOpen(false)}
-        /> */}
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
+          <Outlet />
+        </main>
       </SidebarInset>
     </SidebarProvider>
   )
