@@ -33,9 +33,9 @@ const navigationGroups = [
     label: 'Family',
     icon: Network,
     items: [
-      { title: 'Family Explorer', url: '/app/explorer' },
-      { title: 'People Directory', url: '/app/directory' },
-      { title: 'Relationships', url: '/app/connections' },
+      { title: 'Family Explorer', url: '/app/family/explorer' },
+      { title: 'People Directory', url: '/app/family/directory' },
+      { title: 'Relationships', url: '/app/family/connections' },
       { title: 'Family Timeline', url: '/app/family/timeline' },
       { title: 'Family Branches', url: '/app/family/branches' },
     ],
@@ -44,26 +44,26 @@ const navigationGroups = [
     label: 'Intelligence',
     icon: Lightbulb,
     items: [
-      { title: 'Family Health', url: '/app/health' },
-      { title: 'Family Insights', url: '/app/insights' },
-      { title: 'Places & Migration', url: '/app/places' },
-      { title: 'Family Reports', url: '/app/reports' },
+      { title: 'Family Health', url: '/app/intelligence/health' },
+      { title: 'Family Insights', url: '/app/intelligence/insights' },
+      { title: 'Places & Migration', url: '/app/intelligence/places' },
+      { title: 'Family Reports', url: '/app/intelligence/reports' },
     ],
   },
   {
     label: 'Archive',
     icon: Archive,
     items: [
-      { title: 'Data Sources', url: '/app/data/sources' },
-      { title: 'Data Quality', url: '/app/data/quality' },
-      { title: 'Preservation', url: '/app/archive' },
+      { title: 'Data Sources', url: '/app/archive/sources' },
+      { title: 'Data Quality', url: '/app/archive/quality' },
+      { title: 'Preservation', url: '/app/archive/preservation' },
     ],
   },
   {
     label: 'Administration',
     icon: UsersRound,
     items: [
-      { title: 'Collaborations', url: '/app/family/invitations' },
+      { title: 'Collaborations', url: '/app/administration/collaborations' },
     ],
   },
 ]

@@ -62,44 +62,117 @@ export const router = createBrowserRouter([
 
   // Application pages
   {
-    path: "/app",
+    path: '/app',
     Component: AppLayout,
     children: [
       {
         index: true,
         Component: OverviewPage,
+        handle: { breadcrumb: 'Overview' },
       },
       {
-        path: "profile",
+        path: 'profile',
         Component: ProfilePage,
+        handle: { breadcrumb: 'My Profile' },
       },
       {
-        path: "explorer",
-        Component: ExplorerPage,
+        path: 'family',
+        handle: { breadcrumb: 'Family' },
+        children: [
+          {
+            path: 'explorer',
+            Component: ExplorerPage,
+            handle: { breadcrumb: 'Family Explorer' },
+          },
+          {
+            path: 'directory',
+            Component: DirectoryPage,
+            handle: { breadcrumb: 'People Directory' },
+          },
+          {
+            path: 'connections',
+            Component: ConnectionsPage,
+            handle: { breadcrumb: 'Relationships' },
+          },
+          // {
+          //   path: 'timeline',
+          //   Component: FamilyTimelinePage,
+          //   handle: { breadcrumb: 'Family Timeline' },
+          // },
+          // {
+          //   path: 'branches',
+          //   Component: FamilyBranchesPage,
+          //   handle: { breadcrumb: 'Family Branches' },
+          // },
+          {
+            path: 'individual/:individualId',
+            Component: IndividualDetailPage,
+            handle: { breadcrumb: 'Individual Detail' },
+          },
+        ],
       },
       {
-        path: "directory",
-        Component: DirectoryPage,
+        path: 'intelligence',
+        handle: { breadcrumb: 'Intelligence' },
+        children: [
+          {
+            path: 'health',
+            Component: HealthPage,
+            handle: { breadcrumb: 'Family Health' },
+          },
+          {
+            path: 'insights',
+            Component: InsightsPage,
+            handle: { breadcrumb: 'Family Insights' },
+          },
+          // {
+          //   path: 'places',
+          //   Component: PlacesPage,
+          //   handle: { breadcrumb: 'Places & Migration' },
+          // },
+          // {
+          //   path: 'reports',
+          //   Component: FamilyReportsPage,
+          //   handle: { breadcrumb: 'Family Reports' },
+          // },
+        ],
       },
       {
-        path: "individual/:individualId",
-        Component: IndividualDetailPage,
+        path: 'archive',
+        handle: { breadcrumb: 'Archive' },
+        children: [
+          // {
+          //   path: 'sources',
+          //   Component: DataSourcesPage,
+          //   handle: { breadcrumb: 'Data Sources' },
+          // },
+          // {
+          //   path: 'quality',
+          //   Component: DataQualityPage,
+          //   handle: { breadcrumb: 'Data Quality' },
+          // },
+          // {
+          //   path: 'preservation',
+          //   Component: PreservationPage,
+          //   handle: { breadcrumb: 'Preservation' },
+          // },
+        ],
       },
       {
-        path: "connections",
-        Component: ConnectionsPage,
-      },
-      {
-        path: "health",
-        Component: HealthPage,
-      },
-      {
-        path: "insights",
-        Component: InsightsPage,
-      },
-      {
-        path: "settings",
-        Component: SettingsPage,
+        path: 'administration',
+        handle: { breadcrumb: 'Administration' },
+        children: [
+          // {
+          //   path: 'collaborations',
+          //   Component: CollaborationsPage,
+          //   handle: { breadcrumb: 'Collaborations' },
+          // },
+          {
+            path: 'settings',
+            Component: SettingsPage,
+            handle: { breadcrumb: 'Settings' },
+          },
+        ],
       },
     ],
   },

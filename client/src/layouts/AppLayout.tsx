@@ -1,6 +1,8 @@
 // import { useState } from 'react'
+import { Fragment } from 'react'
 import type { CSSProperties } from 'react'
-import { Outlet, useLocation } from 'react-router'
+import { Outlet, useLocation, Link, useMatches } from 'react-router'
+import type { UIMatch } from 'react-router'
 
 // import { useTheme } from '../app/providers/AppProviders'
 
@@ -19,6 +21,7 @@ import {
   BreadcrumbItem,
   BreadcrumbList,
   BreadcrumbPage,
+  BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb'
 
 import { Separator } from '@/components/ui/separator'
@@ -26,23 +29,35 @@ import { Separator } from '@/components/ui/separator'
 import '../styles/app.css'
 
 const routeLabels: Record<string, string> = {
+  // Workspace
   '/app': 'Overview',
   '/app/profile': 'My Profile',
-  '/app/explorer': 'Family Explorer',
-  '/app/directory': 'People Directory',
-  '/app/connections': 'Relationships',
-  '/app/health': 'Family Health',
-  '/app/insights': 'Family Insights',
-  '/app/settings': 'Settings',
+
+  // Family
+  '/app/family/explorer': 'Family Explorer',
+  '/app/family/directory': 'People Directory',
+  '/app/family/connections': 'Relationships',
   '/app/family/timeline': 'Family Timeline',
   '/app/family/branches': 'Family Branches',
-  '/app/family/invitations': 'Collaborations',
-  '/app/places': 'Places & Migration',
-  '/app/reports': 'Family Reports',
-  '/app/data/sources': 'Data Sources',
-  '/app/data/quality': 'Data Quality',
-  '/app/archive': 'Archive Preservation',
-  '/app/privacy/consent': 'Consent & Privacy',
+
+  // Intelligence
+  '/app/intelligence/health': 'Family Health',
+  '/app/intelligence/insights': 'Family Insights',
+  '/app/intelligence/places': 'Places & Migration',
+  '/app/intelligence/reports': 'Family Reports',
+
+  // Archive
+  '/app/archive/sources': 'Data Sources',
+  '/app/archive/quality': 'Data Quality',
+  '/app/archive/preservation': 'Preservation',
+
+  // Administration
+  '/app/administration/collaborations': 'Collaborations',
+  '/app/administration/settings': 'Settings',
+}
+
+type BreadcrumbHandle = {
+  breadcrumb: string
 }
 
 function getPageTitle(pathname: string) {
@@ -71,6 +86,18 @@ export function AppLayout() {
 
   const pageTitle = getPageTitle(pathname)
 
+  const matches = useMatches()
+
+  const breadcrumbs = matches
+                        .filter((match) => {
+                          const handle = match.handle as BreadcrumbHandle | undefined
+                          return Boolean(handle?.breadcrumb)
+                        })
+                        .map((match) => ({
+                          pathname: match.pathname,
+                          label: (match.handle as BreadcrumbHandle).breadcrumb,
+                        }))
+
   return (
     <SidebarProvider
       defaultOpen
@@ -90,12 +117,31 @@ export function AppLayout() {
           <Separator orientation="vertical" className="mx-1 h-4 self-center!" />
 
           <Breadcrumb className="min-w-0 flex-1">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbPage className="truncate font-medium">
-                  {pageTitle}
-                </BreadcrumbPage>
-              </BreadcrumbItem>
+            <BreadcrumbList className="flex-nowrap overflow-hidden">
+              {breadcrumbs.map((breadcrumb, index) => {
+                const isLast = index === breadcrumbs.length - 1
+
+                return (
+                  <Fragment key={breadcrumb.pathname}>
+                    {index > 0 && <BreadcrumbSeparator />}
+
+                    <BreadcrumbItem className="min-w-0">
+                      {isLast ? (
+                        <BreadcrumbPage className="truncate font-medium">
+                          {breadcrumb.label}
+                        </BreadcrumbPage>
+                      ) : (
+                        <Link
+                          to={breadcrumb.pathname}
+                          className="truncate transition-colors hover:text-foreground"
+                        >
+                          {breadcrumb.label}
+                        </Link>
+                      )}
+                    </BreadcrumbItem>
+                  </Fragment>
+                )
+              })}
             </BreadcrumbList>
           </Breadcrumb>
         </header>
