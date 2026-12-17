@@ -21,6 +21,20 @@ Built as a **Django modular monolith**, with a focus on correctness, maintainabi
 - Duplicate person identification
 - Family tree retrieval across generations
 
+## Project Initialization
+
+Create the Django project:
+
+```bash
+uv run django-admin startproject config .
+```
+
+Verify the project configuration:
+
+```bash
+uv run python manage.py check
+```
+
 ## Development
 
 Install dependencies:
