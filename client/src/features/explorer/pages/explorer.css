@@ -1,106 +1,170 @@
+
 @import '../../../styles/app-pages.css';
 
-.explorer-page { min-height:calc(100vh - 62px); background:var(--obsidian); }
-.explorer-workspace { max-width:1540px; display:flex; flex-direction:column; gap:18px; margin:0 auto; padding:24px 28px 32px; }
-.explorer-viewbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding-bottom:16px; border-bottom:1px solid var(--line-2); }
-.explorer-view-tabs { display:flex; max-width:100%; overflow-x:auto; border:1px solid var(--line-2); border-radius:var(--r); scrollbar-width:none; }
-.explorer-view-tabs::-webkit-scrollbar { display:none; }
-.explorer-view-tab { min-height:34px; flex:none; padding:0 12px; border:0; border-right:1px solid var(--line-2); background:transparent; color:var(--text-3); font-size:10px; white-space:nowrap; cursor:pointer; }
-.explorer-view-tab:last-child { border-right:0; }
-.explorer-view-tab:hover { color:var(--text); }
-.explorer-view-tab--active { background:var(--surface-3); color:var(--text); }
-.explorer-relationship-filters { display:flex; flex-wrap:wrap; gap:6px; }
-.explorer-filter { min-height:26px; padding:0 9px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--surface); color:var(--text-4); font:500 8px var(--f-sans); letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
-.explorer-filter--biological.explorer-filter--enabled { border-color:var(--primary); color:var(--primary); }
-.explorer-filter--marital.explorer-filter--enabled { border-color:var(--semantic); color:var(--semantic); }
-.explorer-filter--adoptive.explorer-filter--enabled { border-color:var(--structural); color:var(--structural); }
-.explorer-filter--unverified.explorer-filter--enabled { border-style:dashed; border-color:var(--review); color:var(--review); }
-.explorer-layout { height:auto; display:grid; grid-template-columns:minmax(0,2fr) minmax(290px,1fr); gap:18px; align-items:stretch; }
-.explorer-graph-panel { min-height:620px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; padding:16px; overflow:hidden; background:var(--bg); }
-.explorer-graph-toolbar { min-height:34px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
-.explorer-graph-toolbar>span { color:var(--primary); font:500 9px var(--f-mono); letter-spacing:.02em; text-transform:uppercase; }
-.explorer-zoom-controls { display:flex; align-items:center; gap:5px; }
-.explorer-zoom-controls button { width:29px; height:29px; border:1px solid var(--line-2); border-radius:var(--r); background:transparent; color:var(--text-2); font-size:14px; cursor:pointer; }
-.explorer-zoom-controls button:hover { border-color:var(--primary); color:var(--primary); }
-.explorer-zoom-controls span { min-width:38px; color:var(--text-3); text-align:center; font:500 9px var(--f-mono); }
-.explorer-canvas { min-height:420px; display:grid; place-items:center; overflow:hidden; background:radial-gradient(ellipse at 42% 45%,var(--surface-2),transparent 58%); }
-.explorer-graph { width:100%; height:100%; max-height:460px; overflow:visible; }
-.explorer-orbits circle { fill:none; stroke:var(--line-2); stroke-width:1; }
-.explorer-orbits circle+circle { stroke-dasharray:3 5; }
-.explorer-edges line { stroke-width:1.35; transition:opacity var(--dur-state) ease; }
-.explorer-edge--biological { stroke:var(--primary); }
-.explorer-edge--marital { stroke:var(--semantic); stroke-dasharray:4 3; }
-.explorer-edge--adoptive { stroke:var(--structural); stroke-dasharray:3 3; }
-.explorer-edge--unverified { stroke:var(--review); stroke-dasharray:2 4; }
-.explorer-element--muted { opacity:.1; }
-.explorer-nodes { transform-box:view-box; transform-origin:center; }
-.explorer-edges,.explorer-orbits { transform-box:view-box; transform-origin:center; }
-.explorer-node { cursor:pointer; outline:none; transition:opacity var(--dur-state) ease; }
-.explorer-node circle { fill:var(--surface); stroke:var(--primary); stroke-width:1.15; transition:fill var(--dur-state) ease,stroke-width var(--dur-state) ease; }
-.explorer-node--spouse circle { stroke:var(--semantic); stroke-width:1.5; }
-.explorer-node--extended circle { stroke:var(--structural); }
-.explorer-node--unverified circle { stroke:var(--review); stroke-dasharray:3 2; }
-.explorer-node--selected circle { fill:var(--surface-3); stroke:var(--gilt-2); stroke-width:2; }
-.explorer-node:hover circle,.explorer-node:focus-visible circle { fill:var(--surface-3); stroke-width:2.5; }
-.explorer-node__initials { fill:var(--text); text-anchor:middle; font:500 9px var(--f-sans); pointer-events:none; }
-.explorer-node--selected .explorer-node__initials { fill:var(--text-hero); font:600 15px var(--f-display); }
-.explorer-node--unverified .explorer-node__initials { fill:var(--review); }
-.explorer-node__label { fill:var(--text-2); text-anchor:middle; font:500 10px var(--f-sans); pointer-events:none; }
-.explorer-node__label--side { text-anchor:start; }
-.explorer-node__label--left { text-anchor:end; }
-.explorer-node--selected .explorer-node__label { fill:var(--text-hero); font-weight:600; }
-.explorer-generation-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:12px; border-top:1px solid var(--line-2); }
-.explorer-generations { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-.explorer-generations>.eyebrow { margin-right:4px; color:var(--text-3); font-size:8px; }
-.explorer-generation { min-height:25px; padding:0 8px; border:1px solid var(--line-2); border-radius:var(--r); background:transparent; color:var(--text-3); font:500 8px var(--f-mono); cursor:pointer; }
-.explorer-generation--active { border-color:var(--primary); background:var(--surface); color:var(--primary); }
-.explorer-graph-count { color:var(--text-3); font:500 8px var(--f-mono); white-space:nowrap; }
-.explorer-inspector { display:flex; flex-direction:column; gap:16px; padding:18px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--surface); }
-.explorer-inspector__header { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding-bottom:14px; border-bottom:1px solid var(--line-2); }
-.explorer-inspector__identity { min-width:0; display:flex; align-items:center; gap:11px; }
-.explorer-inspector__avatar { width:46px; height:46px; display:grid; place-items:center; flex:none; border:1px solid var(--primary); border-radius:50%; background:var(--surface-2); color:var(--gilt-2); font:600 17px var(--f-display); }
-.explorer-inspector__identity>div { min-width:0; }
-.explorer-inspector__identity .eyebrow { display:block; margin-bottom:3px; font-size:8px; }
-.explorer-inspector__identity h1 { margin:0; color:var(--text-hero); font:600 19px/1.1 var(--f-display); }
-.explorer-inspector__identity>div>span:last-child { display:block; margin-top:4px; color:var(--text-3); font:500 8px var(--f-mono); }
-.explorer-status { flex:none; padding:3px 6px; border:1px solid var(--semantic); border-radius:var(--r); color:var(--semantic); font-size:7px; letter-spacing:.08em; text-transform:uppercase; }
-.explorer-status--inferred { border-style:dashed; border-color:var(--review); color:var(--review); }
-.explorer-status--reviewed { border-color:var(--structural); color:var(--structural); }
-.explorer-facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0; }
-.explorer-facts>div { min-height:66px; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:10px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--bg-2); }
-.explorer-facts dt { color:var(--text-3); font-size:8px; letter-spacing:.08em; text-transform:uppercase; }
-.explorer-facts dd { margin:0; color:var(--primary); font:500 10px var(--f-mono); }
-.explorer-facts>div:nth-child(2) dd { color:var(--text); font:500 10px var(--f-sans); }
-.explorer-connected h2 { margin:0 0 8px; color:var(--text-3); font-size:8px; }
-.explorer-connected>div { display:flex; flex-direction:column; gap:6px; }
-.explorer-connected__person { min-height:38px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 9px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--bg-2); }
-.explorer-connected__person>span { color:var(--text); font-size:10px; }
-.explorer-connected__person small { color:var(--text-3); font:500 8px var(--f-mono); }
-.explorer-profile-link { min-height:35px; margin-top:auto; font-size:10px; text-decoration:none; }
-@media(max-width:980px) {
-  .explorer-workspace { padding:18px 16px 26px; }
-  .explorer-viewbar { align-items:flex-start; flex-direction:column; }
-  .explorer-layout { grid-template-columns:minmax(0,1fr); }
-  .explorer-graph-panel { min-height:550px; }
-  .explorer-inspector { display:grid; grid-template-columns:1fr 1fr; }
-  .explorer-inspector__header,.explorer-connected { grid-column:1/-1; }
-  .explorer-profile-link { align-self:end; }
+/* ==========================================================================
+   Graph canvas
+   ========================================================================== */
+
+.explorer-canvas {
+  background: radial-gradient(
+    ellipse at 42% 45%,
+    var(--surface-2),
+    transparent 58%
+  );
 }
-@media(max-width:560px) {
-  .explorer-workspace { gap:12px; padding:14px 10px 20px; }
-  .explorer-view-tab { min-height:32px; padding:0 9px; font-size:9px; }
-  .explorer-relationship-filters { gap:4px; }
-  .explorer-filter { min-height:24px; padding:0 6px; font-size:7px; }
-  .explorer-graph-panel { min-height:470px; padding:10px; }
-  .explorer-graph-toolbar>span { max-width:calc(100% - 130px); font-size:7px; line-height:1.5; }
-  .explorer-canvas { min-height:310px; }
-  .explorer-graph { min-width:520px; max-height:360px; }
-  .explorer-generation-bar { align-items:flex-start; }
-  .explorer-generations { gap:4px; }
-  .explorer-generations>.eyebrow { width:100%; }
-  .explorer-generation { padding:0 6px; font-size:7px; }
-  .explorer-graph-count { margin-top:3px; }
-  .explorer-inspector { display:flex; padding:13px; }
-  .explorer-inspector__header { grid-column:auto; }
-  .explorer-connected { grid-column:auto; }
+
+/* ==========================================================================
+   Graph orbits
+   ========================================================================== */
+
+.explorer-orbits,
+.explorer-edges,
+.explorer-nodes {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.explorer-orbits circle {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.explorer-orbits circle + circle {
+  stroke-dasharray: 3 5;
+}
+
+/* ==========================================================================
+   Relationship edges
+   ========================================================================== */
+
+.explorer-edges line {
+  stroke-width: 1.35;
+  transition: opacity 160ms ease;
+}
+
+.explorer-edge--biological {
+  stroke: var(--color-gilt-strong);
+}
+
+.explorer-edge--marital {
+  stroke: var(--color-semantic);
+  stroke-dasharray: 4 3;
+}
+
+.explorer-edge--adoptive {
+  stroke: var(--color-gilt);
+  stroke-dasharray: 3 3;
+}
+
+.explorer-edge--unverified {
+  stroke: var(--color-review);
+  stroke-dasharray: 2 4;
+}
+
+/* Muted nodes and edges when filters are applied */
+
+.explorer-element--muted {
+  opacity: 0.1;
+}
+
+/* ==========================================================================
+   Family graph nodes
+   ========================================================================== */
+
+.explorer-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 160ms ease;
+}
+
+.explorer-node circle {
+  fill: var(--card);
+  stroke: var(--color-gilt-strong);
+  stroke-width: 1.15;
+  transition:
+    fill 160ms ease,
+    stroke-width 160ms ease,
+    stroke 160ms ease;
+}
+
+.explorer-node--spouse circle {
+  stroke: var(--color-semantic);
+  stroke-width: 1.5;
+}
+
+.explorer-node--extended circle {
+  stroke: var(--color-gilt);
+}
+
+.explorer-node--unverified circle {
+  stroke: var(--color-review);
+  stroke-dasharray: 3 2;
+}
+
+.explorer-node--selected circle {
+  fill: var(--surface-3);
+  stroke: var(--color-gilt-strong);
+  stroke-width: 2;
+}
+
+.explorer-node:hover circle,
+.explorer-node:focus-visible circle {
+  fill: var(--surface-3);
+  stroke-width: 2.5;
+}
+
+/* ==========================================================================
+   Node initials
+   ========================================================================== */
+
+.explorer-node__initials {
+  fill: var(--foreground);
+  text-anchor: middle;
+  font: 500 9px var(--font-sans);
+  pointer-events: none;
+}
+
+.explorer-node--selected .explorer-node__initials {
+  fill: var(--foreground);
+  font: 600 15px var(--font-display);
+}
+
+.explorer-node--unverified .explorer-node__initials {
+  fill: var(--color-review);
+}
+
+/* ==========================================================================
+   Node labels
+   ========================================================================== */
+
+.explorer-node__label {
+  fill: var(--text-secondary);
+  text-anchor: middle;
+  font: 500 10px var(--font-sans);
+  pointer-events: none;
+}
+
+.explorer-node__label--side {
+  text-anchor: start;
+}
+
+.explorer-node__label--left {
+  text-anchor: end;
+}
+
+.explorer-node--selected .explorer-node__label {
+  fill: var(--foreground);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Responsive graph adjustments
+   ========================================================================== */
+
+@media (max-width: 560px) {
+  .explorer-graph {
+    min-width: 520px;
+    max-height: 360px;
+  }
 }

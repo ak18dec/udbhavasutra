@@ -1,8 +1,10 @@
-
 /* ==========================================================================
-   Page-level application styles
+   Udbhavasutra — Shared Application Page Styles
+   Page-specific layout is handled by Tailwind utilities.
+   This file retains styles used by pages that have not yet been refactored.
    ========================================================================== */
 
+/* Shared page headings */
 .page-heading {
   height: 86px;
   display: flex;
@@ -39,21 +41,6 @@
 }
 
 /* ==========================================================================
-   Shared page layout
-   ========================================================================== */
-
-.overview-page,
-.profile-page,
-.explorer-page,
-.directory-page,
-.connections-page,
-.health-page,
-.insights-page,
-.settings-page {
-  min-height: calc(100vh - 68px);
-}
-
-/* ==========================================================================
    Profile
    ========================================================================== */
 
@@ -79,7 +66,11 @@
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line-3);
-  background: linear-gradient(145deg, var(--surface-3), var(--surface));
+  background: linear-gradient(
+    145deg,
+    var(--surface-3),
+    var(--surface)
+  );
   font: 600 21px var(--f-display);
   color: var(--primary);
 }
@@ -204,7 +195,11 @@
 .status--complete,
 .status--verified {
   color: var(--semantic);
-  background: color-mix(in srgb, var(--semantic) 8%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--semantic) 8%,
+    transparent
+  );
 }
 
 .status--review {
@@ -218,230 +213,7 @@
 }
 
 /* ==========================================================================
-   Family explorer
-   ========================================================================== */
-
-.explorer-toolbar {
-  height: 86px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 18px;
-  border-bottom: 1px solid var(--line);
-}
-
-.explorer-toolbar h1 {
-  margin: 4px 0 0;
-  font: 600 24px var(--f-display);
-}
-
-.explorer-controls {
-  display: flex;
-  gap: 7px;
-}
-
-.explorer-layout {
-  height: calc(100vh - 154px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 276px;
-}
-
-.graph-canvas {
-  position: relative;
-  overflow: hidden;
-  border-right: 1px solid var(--line);
-}
-
-.canvas-toolbar {
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.view-tabs {
-  display: flex;
-}
-
-.view-tabs button {
-  height: 30px;
-  border: 0;
-  border-right: 1px solid var(--line);
-  background: transparent;
-  color: var(--text-4);
-  font-size: 10px;
-}
-
-.view-tabs button.active {
-  color: var(--text);
-  border-bottom: 1px solid var(--primary);
-}
-
-.zoom-tools {
-  display: flex;
-  gap: 4px;
-}
-
-.zoom-tools button,
-.zoom-tools span {
-  height: 28px;
-  border: 1px solid var(--line-2);
-  background: var(--surface);
-  color: var(--text-3);
-  font-size: 10px;
-}
-
-.zoom-tools span {
-  display: grid;
-  place-items: center;
-  padding: 0 7px;
-}
-
-.zoom-tools button {
-  width: 28px;
-}
-
-.family-canvas {
-  width: 100%;
-  height: calc(100% - 48px);
-  background: radial-gradient(circle at 50% 50%, var(--gilt-soft), transparent 45%);
-}
-
-.canvas-orbits circle {
-  fill: none;
-  stroke: var(--line);
-  stroke-dasharray: 4 5;
-}
-
-.canvas-lines path {
-  fill: none;
-  stroke: var(--line-3);
-  stroke-width: 1;
-}
-
-.canvas-node rect {
-  fill: var(--surface);
-  stroke: var(--line-3);
-}
-
-.canvas-node circle {
-  fill: var(--surface-3);
-  stroke: var(--line-3);
-}
-
-.canvas-node text {
-  font-family: var(--f-serif);
-}
-
-.canvas-node__initial {
-  text-anchor: middle;
-  fill: var(--text);
-  font: 600 9px var(--f-mono);
-}
-
-.canvas-node__role {
-  fill: var(--text-4);
-  font: 500 8px var(--f-mono);
-  letter-spacing: 0.05em;
-}
-
-.canvas-node__name {
-  fill: var(--text);
-  font-size: 10.5px;
-}
-
-.canvas-node--focus rect,
-.canvas-node--selected rect {
-  fill: var(--surface-3);
-  stroke: var(--primary);
-}
-
-.inspector {
-  padding: 16px;
-}
-
-.inspector__header {
-  display: flex;
-  justify-content: space-between;
-}
-
-.inspector__header button {
-  border: 0;
-  background: transparent;
-  color: var(--text-4);
-}
-
-.inspector__identity {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 14px 0;
-}
-
-.profile-photo--small {
-  width: 54px;
-  height: 54px;
-  font-size: 14px;
-}
-
-.inspector__identity h2 {
-  margin: 0;
-  font: 600 18px var(--f-serif);
-}
-
-.inspector__identity p {
-  margin: 2px 0;
-  color: var(--text-4);
-}
-
-.inspector__facts {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.inspector__facts div {
-  display: flex;
-  justify-content: space-between;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.inspector__facts div:last-child {
-  border: 0;
-}
-
-.inspector__facts span {
-  color: var(--text-4);
-}
-
-.verified {
-  color: var(--semantic);
-}
-
-.inspector__bio {
-  color: var(--text-3);
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.inspector__connections {
-  padding: 10px 0;
-}
-
-.inspector__connections p {
-  margin: 5px 0;
-}
-
-.inspector__actions {
-  display: grid;
-  grid-template-columns: 1fr 70px;
-  gap: 6px;
-}
-
-/* ==========================================================================
-   People directory
+   Directory
    ========================================================================== */
 
 .directory-tools {
@@ -502,7 +274,13 @@
 .directory-table__head,
 .directory-row {
   display: grid;
-  grid-template-columns: minmax(220px, 1.5fr) 1fr 0.8fr 0.8fr 90px 24px;
+  grid-template-columns:
+    minmax(220px, 1.5fr)
+    1fr
+    0.8fr
+    0.8fr
+    90px
+    24px;
   align-items: center;
 }
 
@@ -579,7 +357,7 @@
 }
 
 /* ==========================================================================
-   Relationship connections
+   Connections
    ========================================================================== */
 
 .connections-page {
@@ -757,7 +535,7 @@
 }
 
 /* ==========================================================================
-   Family health
+   Family Health
    ========================================================================== */
 
 .health-metrics {
@@ -915,7 +693,7 @@
 }
 
 /* ==========================================================================
-   Family insights
+   Insights
    ========================================================================== */
 
 .insight-filter {
@@ -1104,7 +882,7 @@
 }
 
 /* ==========================================================================
-   Responsive styles
+   Responsive adjustments
    ========================================================================== */
 
 @media (max-width: 1100px) {
@@ -1118,7 +896,12 @@
 
   .directory-table__head,
   .directory-row {
-    grid-template-columns: minmax(200px, 1.5fr) 1fr 0.8fr 80px 24px;
+    grid-template-columns:
+      minmax(200px, 1.5fr)
+      1fr
+      0.8fr
+      80px
+      24px;
   }
 
   .directory-table__head span:nth-child(4),
@@ -1146,14 +929,6 @@
     display: none;
   }
 
-  .explorer-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .inspector {
-    display: none;
-  }
-
   .directory-table {
     margin: 0 16px;
   }
@@ -1168,7 +943,11 @@
 
   .directory-table__head,
   .directory-row {
-    grid-template-columns: minmax(180px, 1.5fr) 1fr 70px 24px;
+    grid-template-columns:
+      minmax(180px, 1.5fr)
+      1fr
+      70px
+      24px;
   }
 
   .directory-table__head span:nth-child(3),
