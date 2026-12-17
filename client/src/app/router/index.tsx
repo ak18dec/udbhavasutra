@@ -94,16 +94,16 @@ export const router = createBrowserRouter([
             Component: ConnectionsPage,
             handle: { breadcrumb: 'Relationships' },
           },
-          // {
-          //   path: 'timeline',
-          //   Component: FamilyTimelinePage,
-          //   handle: { breadcrumb: 'Family Timeline' },
-          // },
-          // {
-          //   path: 'branches',
-          //   Component: FamilyBranchesPage,
-          //   handle: { breadcrumb: 'Family Branches' },
-          // },
+          {
+            path: 'timeline',
+            Component: NotFoundPage, //FamilyTimelinePage,
+            handle: { breadcrumb: 'Family Timeline' },
+          },
+          {
+            path: 'branches',
+            Component: NotFoundPage, //FamilyBranchesPage,
+            handle: { breadcrumb: 'Family Branches' },
+          },
           {
             path: 'individual/:individualId',
             Component: IndividualDetailPage,

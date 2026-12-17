@@ -1,7 +1,21 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
+import {
+  ArrowRight,
+  GitCompareArrows,
+  GitBranch,
+  LayoutGrid,
+  List,
+  RotateCcw,
+  Search,
+  Users,
+} from 'lucide-react'
+
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { familyMembers, type FamilyMember } from '../data/peopleData'
-import '../styles/directory.css'
+// import '../../../styles/app-pages.css'
 
 const segments = [
   { id: 'all', label: 'All', count: 48 },
@@ -9,7 +23,37 @@ const segments = [
   { id: 'paternal', label: 'Paternal Branch', count: 22 },
   { id: 'maternal', label: 'Maternal Branch', count: 19 },
   { id: 'review', label: 'Awaiting Review', count: 3 },
-]
+] as const
+
+type Segment = (typeof segments)[number]['id']
+type View = 'grid' | 'table'
+type Provenance = 'all' | 'verified' | 'self-reported' | 'review'
+
+const selectClassName =
+  'h-10 w-full min-w-0 rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30'
+
+function getStatusClass(status: string) {
+  switch (status) {
+    case 'Verified':
+      return 'border-emerald-600/30 bg-emerald-600/5 text-emerald-700 dark:text-emerald-400'
+    case 'Awaiting Review':
+    case 'Inferred':
+      return 'border-dashed border-amber-600/40 bg-amber-600/5 text-amber-700 dark:text-amber-400'
+    default:
+      return 'border-border bg-muted text-muted-foreground'
+  }
+}
+
+function MemberStatus({ status }: { status: string }) {
+  return (
+    <Badge
+      variant="outline"
+      className={`shrink-0 rounded-sm px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${getStatusClass(status)}`}
+    >
+      {status}
+    </Badge>
+  )
+}
 
 function MemberCard({ person }: { person: FamilyMember }) {
   const isSelf = person.id === 'aarav'
@@ -17,73 +61,180 @@ function MemberCard({ person }: { person: FamilyMember }) {
 
   return (
     <article
-      className={`directory-card plate${isSelf ? ' directory-card--self' : ''}${isAwaitingReview ? ' directory-card--review' : ''}`}
+      className={`flex min-h-[210px] flex-col justify-between gap-5 rounded-lg border bg-card p-4 transition-colors hover:border-primary/40 ${
+        isSelf
+          ? 'border-primary/30'
+          : isAwaitingReview
+            ? 'border-dashed border-amber-600/40'
+            : 'border-border'
+      }`}
     >
-      <div className="directory-card__content">
-        <div className="directory-card__identity">
+      <div className="space-y-5">
+        <div className="flex items-start justify-between gap-3">
           <Link
-            className="directory-card__person"
-            to={`/app/individual/${person.id}`}
+            to={`/app/family/individual/${person.id}`}
             aria-label={`View ${person.name}`}
+            className="flex min-w-0 items-center gap-3"
           >
             <span
-              className={`directory-card__avatar${isAwaitingReview ? ' directory-card__avatar--review' : ''}`}
+              className={`grid size-11 shrink-0 place-items-center rounded-full border text-sm font-semibold ${
+                isAwaitingReview
+                  ? 'border-dashed border-amber-600/50 bg-amber-600/5 text-amber-700 dark:text-amber-400'
+                  : 'border-primary/30 bg-primary/5 text-primary'
+              }`}
             >
               {person.initials}
             </span>
 
-            <span className="directory-card__name-wrap">
-              <strong>{person.name}</strong>
-              <small>{person.relation}</small>
+            <span className="min-w-0">
+              <strong className="block truncate font-display text-base font-semibold text-foreground transition-colors hover:text-primary">
+                {person.name}
+              </strong>
+              <span className="mt-1 block truncate text-xs text-muted-foreground">
+                {person.relation}
+              </span>
             </span>
           </Link>
 
-          <span
-            className={`directory-status directory-status--${isAwaitingReview ? 'review' : person.status.toLowerCase()}`}
-          >
-            {person.status}
-          </span>
+          <MemberStatus status={person.status} />
         </div>
 
-        <div className="directory-card__facts">
-          <div>
-            <span className="eyebrow">Blood group</span>
-            <strong>{person.bloodGroup}</strong>
+        <div className="grid grid-cols-2 gap-3 border-t border-border pt-3">
+          <div className="space-y-1">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              Blood group
+            </span>
+            <p className="text-sm font-medium text-foreground">
+              {person.bloodGroup}
+            </p>
           </div>
 
-          <div>
-            <span className="eyebrow">Completeness</span>
-            <strong className={isAwaitingReview ? 'directory-card__review-value' : ''}>
+          <div className="space-y-1">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              Completeness
+            </span>
+            <p
+              className={`font-mono text-sm font-medium ${
+                isAwaitingReview ? 'text-amber-700 dark:text-amber-400' : 'text-primary'
+              }`}
+            >
               {person.completeness}%
-            </strong>
+            </p>
           </div>
         </div>
       </div>
 
-      <footer className="directory-card__footer">
-        <Link to={`/app/individual/${person.id}`}>
+      <footer className="flex min-h-9 items-center justify-between gap-2 border-t border-border pt-3">
+        <Link
+          to={`/app/family/individual/${person.id}`}
+          className="inline-flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:text-primary/75"
+        >
           {isAwaitingReview
             ? 'Verify connection'
             : isSelf
               ? 'Open My Profile'
-              : 'View Profile'}{' '}
-          →
+              : 'View Profile'}
+          <ArrowRight className="size-3.5" />
         </Link>
 
-        <Link to="/app/connections">
-          {isAwaitingReview ? 'Trace path' : 'Compare'}
+        <Link
+          to="/app/family/connections"
+          className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+        >
+          {isAwaitingReview ? (
+            <>
+              Trace path
+              <GitBranch className="size-3.5" />
+            </>
+          ) : (
+            <>
+              Compare
+              <GitCompareArrows className="size-3.5" />
+            </>
+          )}
         </Link>
       </footer>
     </article>
   )
 }
 
+function DirectoryTable({ people }: { people: FamilyMember[] }) {
+  return (
+    <div className="overflow-x-auto rounded-lg border border-border bg-card">
+      <table className="w-full min-w-[850px] border-collapse text-left">
+        <thead>
+          <tr className="border-b border-border bg-muted/40">
+            {[
+              'Individual',
+              'Relationship',
+              'Location',
+              'Blood group',
+              'Completeness',
+              'Provenance',
+            ].map((heading) => (
+              <th
+                key={heading}
+                className="h-11 px-4 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
+              >
+                {heading}
+              </th>
+            ))}
+          </tr>
+        </thead>
+
+        <tbody>
+          {people.map((person) => (
+            <tr
+              key={person.id}
+              className="border-b border-border/70 transition-colors last:border-0 hover:bg-muted/30"
+            >
+              <td className="px-4 py-3">
+                <Link
+                  to={`/app/family/individual/${person.id}`}
+                  className="flex items-center gap-3 font-medium text-foreground hover:text-primary"
+                >
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-primary/20 bg-primary/5 font-mono text-xs text-primary">
+                    {person.initials}
+                  </span>
+                  <span className="text-sm">{person.name}</span>
+                </Link>
+              </td>
+
+              <td className="px-4 py-3 text-sm text-muted-foreground">
+                {person.relation}
+              </td>
+
+              <td className="px-4 py-3 text-sm text-muted-foreground">
+                {person.location}
+              </td>
+
+              <td className="px-4 py-3 text-sm text-foreground">
+                {person.bloodGroup}
+              </td>
+
+              <td className="px-4 py-3">
+                <span className="font-mono text-sm text-primary">
+                  {person.completeness}%
+                </span>
+              </td>
+
+              <td className="px-4 py-3">
+                <MemberStatus status={person.status} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export function DirectoryPage() {
   const [query, setQuery] = useState('')
   const [generation, setGeneration] = useState('all')
-  const [provenance, setProvenance] = useState('all')
-  const [segment, setSegment] = useState('all')
-  const [view, setView] = useState<'grid' | 'table'>('grid')
+  const [provenance, setProvenance] = useState<Provenance>('all')
+  const [segment, setSegment] = useState<Segment>('all')
+  const [view, setView] = useState<View>('grid')
 
   const filteredPeople = useMemo(() => {
     const search = query.trim().toLowerCase()
@@ -133,71 +284,89 @@ export function DirectoryPage() {
     setSegment('all')
   }
 
+  const hasActiveFilters =
+    query.trim() !== '' ||
+    generation !== 'all' ||
+    provenance !== 'all' ||
+    segment !== 'all'
+
   return (
-    <main className="directory-page">
-      <div className="directory-workspace">
-        <section className="directory-heading">
-          <div className="directory-heading__copy">
-            <span className="eyebrow">
+    <main className="min-h-[calc(100vh-4rem)]">
+      <div className="mx-auto flex w-full max-w-[1420px] flex-col gap-5 px-4 py-6 sm:px-6 lg:px-7 lg:py-8">
+        {/* Page heading */}
+        <section className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-end">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <Users className="size-3.5" />
               Family Archive Directory · 48 Individuals
-            </span>
-            <h1>People &amp; Lineage Registry</h1>
-            <p>
-              Search names, relationships, blood groups and places, or explore a
-              family branch.
+            </div>
+
+            <h1 className="font-display text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+              People &amp; Lineage Registry
+            </h1>
+
+            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Search names, relationships, blood groups and places, or explore
+              a family branch.
             </p>
           </div>
 
+          {/* View switch */}
           <div
-            className="directory-view-switch"
             role="group"
             aria-label="Directory display"
+            className="inline-flex h-9 w-fit shrink-0 items-center rounded-md border border-border bg-muted/50 p-1"
           >
-            <button
+            <Button
               type="button"
-              className={view === 'grid' ? 'directory-view-switch__active' : ''}
+              size="sm"
+              variant={view === 'grid' ? 'secondary' : 'ghost'}
               aria-pressed={view === 'grid'}
               onClick={() => setView('grid')}
+              className="h-7 gap-1.5 px-3 text-xs"
             >
-              Grid View
-            </button>
+              <LayoutGrid className="size-3.5" />
+              Grid
+            </Button>
 
-            <button
+            <Button
               type="button"
-              className={view === 'table' ? 'directory-view-switch__active' : ''}
+              size="sm"
+              variant={view === 'table' ? 'secondary' : 'ghost'}
               aria-pressed={view === 'table'}
               onClick={() => setView('table')}
+              className="h-7 gap-1.5 px-3 text-xs"
             >
-              Table View
-            </button>
+              <List className="size-3.5" />
+              Table
+            </Button>
           </div>
         </section>
 
+        {/* Search and filters */}
         <section
-          className="directory-search-filters"
           aria-label="Search and filter people"
+          className="flex flex-col gap-4"
         >
-          <div className="directory-search-row">
-            <label className="directory-search">
-              <span aria-hidden="true">⌕</span>
-              <input
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(240px,1fr)_220px_220px]">
+            <div className="relative md:col-span-2 xl:col-span-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
                 type="search"
                 aria-label="Search family directory"
                 placeholder="Search names, relationships, blood groups or locations..."
                 value={query}
                 onChange={(event) => setQuery(event.currentTarget.value)}
+                className="h-10 pl-9 text-sm"
               />
-            </label>
+            </div>
 
-            <label className="directory-select-label">
-              <span className="directory-sr-only">
-                Filter by generation
-              </span>
+            <label className="space-y-1">
+              <span className="sr-only">Filter by generation</span>
               <select
+                className={selectClassName}
                 value={generation}
-                onChange={(event) =>
-                  setGeneration(event.currentTarget.value)
-                }
+                onChange={(event) => setGeneration(event.currentTarget.value)}
               >
                 <option value="all">All Generations (G1–G4)</option>
                 <option value="G1">G1 · Great-Grandparents</option>
@@ -207,14 +376,13 @@ export function DirectoryPage() {
               </select>
             </label>
 
-            <label className="directory-select-label">
-              <span className="directory-sr-only">
-                Filter by verification status
-              </span>
+            <label className="space-y-1">
+              <span className="sr-only">Filter by verification status</span>
               <select
+                className={selectClassName}
                 value={provenance}
                 onChange={(event) =>
-                  setProvenance(event.currentTarget.value)
+                  setProvenance(event.currentTarget.value as Provenance)
                 }
               >
                 <option value="all">All Provenance States</option>
@@ -225,90 +393,105 @@ export function DirectoryPage() {
             </label>
           </div>
 
-          <div
-            className="directory-segments"
-            aria-label="Quick directory filters"
-          >
-            {segments.map(({ id, label, count }) => (
-              <button
-                type="button"
-                key={id}
-                aria-pressed={segment === id}
-                className={`directory-segment${segment === id ? ' directory-segment--active' : ''}${id === 'review' ? ' directory-segment--review' : ''}`}
-                onClick={() => setSegment(id)}
-              >
-                {label} ({count})
-              </button>
-            ))}
+          {/* Quick filters */}
+          <div className="flex flex-wrap items-center gap-2">
+            {segments.map(({ id, label, count }) => {
+              const isActive = segment === id
+              const isReview = id === 'review'
+
+              return (
+                <Button
+                  key={id}
+                  type="button"
+                  size="sm"
+                  variant={isActive ? 'secondary' : 'outline'}
+                  aria-pressed={isActive}
+                  onClick={() => setSegment(id)}
+                  className={`h-8 rounded-md px-3 text-[11px] font-medium ${
+                    isActive
+                      ? 'border-primary/40 bg-primary/5 text-primary hover:bg-primary/10'
+                      : isReview
+                        ? 'border-dashed border-amber-600/40 text-amber-700 hover:bg-amber-600/5 dark:text-amber-400'
+                        : 'text-muted-foreground'
+                  }`}
+                >
+                  {label}
+                  <span className="ml-1 font-mono opacity-70">{count}</span>
+                </Button>
+              )
+            })}
           </div>
         </section>
 
-        {view === 'grid' ? (
-          <section
-            className="directory-grid"
-            aria-label={`${filteredPeople.length} people`}
-          >
-            {filteredPeople.map((person) => (
-              <MemberCard key={person.id} person={person} />
-            ))}
-          </section>
-        ) : (
-          <div className="directory-table-wrap plate">
-            <table className="directory-table">
-              <thead>
-                <tr>
-                  <th>Individual</th>
-                  <th>Relationship</th>
-                  <th>Location</th>
-                  <th>Blood group</th>
-                  <th>Completeness</th>
-                  <th>Provenance</th>
-                </tr>
-              </thead>
+        {/* Results summary */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-muted-foreground" aria-live="polite">
+            Showing{' '}
+            <span className="font-semibold text-foreground">
+              {filteredPeople.length}
+            </span>{' '}
+            {filteredPeople.length === 1 ? 'individual' : 'individuals'}
+          </p>
 
-              <tbody>
-                {filteredPeople.map((person) => (
-                  <tr key={person.id}>
-                    <td>
-                      <Link to={`/app/individual/${person.id}`}>
-                        <span className="directory-table__avatar">
-                          {person.initials}
-                        </span>
-                        {person.name}
-                      </Link>
-                    </td>
-                    <td>{person.relation}</td>
-                    <td>{person.location}</td>
-                    <td>{person.bloodGroup}</td>
-                    <td>{person.completeness}%</td>
-                    <td>
-                      <span
-                        className={`directory-status directory-status--${person.status === 'Awaiting Review' ? 'review' : person.status.toLowerCase()}`}
-                      >
-                        {person.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {filteredPeople.length === 0 && (
-          <div className="directory-empty plate">
-            <strong>No family members match those filters.</strong>
-            <p>
-              Try a different name, relationship, generation or provenance
-              state.
-            </p>
-            <button type="button" onClick={clearFilters}>
+          {hasActiveFilters && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={clearFilters}
+              className="h-8 gap-1.5 text-xs text-muted-foreground"
+            >
+              <RotateCcw className="size-3.5" />
               Clear filters
-            </button>
-          </div>
+            </Button>
+          )}
+        </div>
+
+        {/* Directory results */}
+        {filteredPeople.length > 0 ? (
+          view === 'grid' ? (
+            <section
+              className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 xl:grid-cols-3"
+              aria-label={`${filteredPeople.length} people`}
+            >
+              {filteredPeople.map((person) => (
+                <MemberCard key={person.id} person={person} />
+              ))}
+            </section>
+          ) : (
+            <DirectoryTable people={filteredPeople} />
+          )
+        ) : (
+          <section className="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border bg-card px-5 py-16 text-center">
+            <span className="grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
+              <Users className="size-5" />
+            </span>
+
+            <div className="space-y-1">
+              <h2 className="font-display text-xl font-semibold text-foreground">
+                No family members found
+              </h2>
+              <p className="max-w-sm text-sm text-muted-foreground">
+                No family members match those filters. Try a different name,
+                relationship, generation or provenance state.
+              </p>
+            </div>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={clearFilters}
+              className="mt-2 gap-2"
+            >
+              <RotateCcw className="size-3.5" />
+              Clear filters
+            </Button>
+          </section>
         )}
 
-        <footer className="directory-results">
+        {/* Footer */}
+        <footer className="flex flex-col justify-between gap-2 border-t border-border pt-4 text-[11px] text-muted-foreground sm:flex-row">
           <span>
             Showing {filteredPeople.length} of 48 documented family members
           </span>

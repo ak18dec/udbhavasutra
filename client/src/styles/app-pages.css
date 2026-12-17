@@ -1,12 +1,22 @@
 /* ==========================================================================
    Udbhavasutra — Shared Application Page Styles
+
    Page-specific layout is handled by Tailwind utilities.
-   This file retains styles used by pages that have not yet been refactored.
+   This file retains shared styles for pages not yet refactored.
+
+   Design language:
+   - Parchment Light
+   - Warm neutral surfaces
+   - Restrained gilt accents
+   - Editorial display typography
    ========================================================================== */
 
-/* Shared page headings */
+/* ==========================================================================
+   Shared Page Headings
+   ========================================================================== */
+
 .page-heading {
-  height: 86px;
+  min-height: 86px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -20,13 +30,14 @@
 }
 
 .page-heading .btn {
-  height: 36px;
+  min-height: 36px;
 }
 
 .section-heading-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .section-heading-row h2 {
@@ -45,10 +56,11 @@
    ========================================================================== */
 
 .profile-header {
-  height: 142px;
+  min-height: 142px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   padding: 0 28px;
   border-bottom: 1px solid var(--line);
 }
@@ -57,11 +69,13 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  min-width: 0;
 }
 
 .profile-photo {
   width: 78px;
   height: 78px;
+  flex: 0 0 auto;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -87,6 +101,7 @@
 
 .profile-actions {
   display: flex;
+  flex: 0 0 auto;
   gap: 8px;
 }
 
@@ -98,7 +113,7 @@
 }
 
 .profile-facts {
-  height: 420px;
+  min-height: 420px;
   padding: 18px;
 }
 
@@ -109,6 +124,7 @@
 .profile-facts dl div {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   padding: 11px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -121,6 +137,7 @@
 .profile-facts dd {
   margin: 0;
   font-size: 11px;
+  text-align: right;
 }
 
 .profile-facts dd i {
@@ -135,6 +152,7 @@
 .profile-completeness div {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .profile-completeness progress {
@@ -147,12 +165,13 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .profile-section {
-  height: 74px;
+  min-height: 74px;
   display: grid;
-  grid-template-columns: 42px 1fr 70px 30px;
+  grid-template-columns: 42px minmax(0, 1fr) 70px 30px;
   align-items: center;
   padding: 8px 12px;
 }
@@ -190,6 +209,7 @@
   border: 1px solid var(--line-2);
   border-radius: 9px;
   color: var(--text-3);
+  white-space: nowrap;
 }
 
 .status--complete,
@@ -213,150 +233,6 @@
 }
 
 /* ==========================================================================
-   Directory
-   ========================================================================== */
-
-.directory-tools {
-  height: 66px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 28px;
-}
-
-.directory-tools label {
-  width: 280px;
-  height: 36px;
-  display: grid;
-  grid-template-columns: 24px 1fr;
-  align-items: center;
-  border: 1px solid var(--line-2);
-  background: var(--surface);
-  padding: 0 8px;
-}
-
-.directory-tools input {
-  border: 0;
-  background: transparent;
-  outline: 0;
-  color: var(--text);
-}
-
-.filter {
-  height: 36px;
-  border: 1px solid var(--line-2);
-  background: var(--surface);
-  color: var(--text-3);
-  padding: 0 10px;
-  font-size: 10px;
-}
-
-.view-toggle {
-  margin-left: auto;
-}
-
-.view-toggle button {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line-2);
-  background: var(--surface);
-  color: var(--text-4);
-}
-
-.view-toggle button.active {
-  color: var(--primary);
-}
-
-.directory-table {
-  margin: 0 28px;
-}
-
-.directory-table__head,
-.directory-row {
-  display: grid;
-  grid-template-columns:
-    minmax(220px, 1.5fr)
-    1fr
-    0.8fr
-    0.8fr
-    90px
-    24px;
-  align-items: center;
-}
-
-.directory-table__head {
-  height: 42px;
-  padding: 0 12px;
-  border-bottom: 1px solid var(--line-2);
-  color: var(--text-4);
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.directory-row {
-  height: 58px;
-  padding: 0 12px;
-  border-bottom: 1px solid var(--line);
-  font-size: 11px;
-}
-
-.directory-row:last-child {
-  border: 0;
-}
-
-.directory-row > div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.directory-row strong {
-  font-size: 12px;
-}
-
-.directory-row .app-avatar {
-  width: 32px;
-  height: 32px;
-}
-
-.directory-row button {
-  border: 0;
-  background: transparent;
-  color: var(--text-4);
-}
-
-.status--reviewed {
-  color: var(--review);
-}
-
-.directory-footer {
-  height: 52px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 28px;
-  color: var(--text-4);
-  font-size: 10px;
-}
-
-.directory-footer div {
-  display: flex;
-}
-
-.directory-footer button {
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-3);
-}
-
-.directory-footer button.active {
-  color: var(--primary);
-}
-
-/* ==========================================================================
    Connections
    ========================================================================== */
 
@@ -365,22 +241,23 @@
 }
 
 .connection-selectors {
-  height: 112px;
+  min-height: 112px;
   margin: 18px 28px;
   display: grid;
-  grid-template-columns: 1fr 54px 1fr;
+  grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr);
   align-items: center;
   padding: 12px;
 }
 
 .connection-selectors article {
+  min-width: 0;
   padding: 0 12px;
 }
 
 .connection-selectors article > div {
-  height: 58px;
+  min-height: 58px;
   display: grid;
-  grid-template-columns: 34px 1fr auto;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
 }
@@ -420,7 +297,7 @@
 }
 
 .relationship-path {
-  height: 390px;
+  min-height: 390px;
   padding: 18px;
 }
 
@@ -433,7 +310,7 @@
 }
 
 .path-line {
-  height: 230px;
+  min-height: 230px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -442,6 +319,7 @@
 .path-node {
   position: relative;
   width: 115px;
+  flex: 0 0 auto;
   text-align: center;
 }
 
@@ -498,11 +376,11 @@
 }
 
 .alternate-paths > .section-heading-row {
-  height: 54px;
+  min-height: 54px;
 }
 
 .alternate-paths article {
-  height: 150px;
+  min-height: 150px;
   padding: 14px;
   border: 1px solid var(--line-2);
   background: var(--surface);
@@ -539,14 +417,15 @@
    ========================================================================== */
 
 .health-metrics {
-  height: 118px;
+  min-height: 118px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 18px 28px;
   gap: 10px;
 }
 
 .health-metrics article {
+  min-width: 0;
   padding: 12px 14px;
   border: 1px solid var(--line-2);
   background: var(--surface);
@@ -572,12 +451,12 @@
 }
 
 .generational-health {
-  height: 330px;
+  min-height: 330px;
   padding: 16px;
 }
 
 .generational-health select {
-  height: 30px;
+  min-height: 30px;
   border: 1px solid var(--line-2);
   background: var(--surface);
   color: var(--text-3);
@@ -589,10 +468,11 @@
 }
 
 .generation-row {
-  height: 62px;
+  min-height: 62px;
   display: grid;
-  grid-template-columns: 110px 1fr 170px;
+  grid-template-columns: 110px minmax(0, 1fr) 170px;
   align-items: center;
+  gap: 10px;
   border-top: 1px solid var(--line);
 }
 
@@ -619,6 +499,7 @@
 
 .condition-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   justify-content: flex-end;
 }
@@ -632,7 +513,7 @@
 }
 
 .blood-group {
-  height: 330px;
+  min-height: 330px;
   padding: 16px;
 }
 
@@ -641,9 +522,9 @@
 }
 
 .blood-bars > div {
-  height: 42px;
+  min-height: 42px;
   display: grid;
-  grid-template-columns: 38px 1fr 36px;
+  grid-template-columns: 38px minmax(0, 1fr) 36px;
   align-items: center;
   gap: 7px;
 }
@@ -664,7 +545,7 @@
 }
 
 .health-disclaimer {
-  height: 58px;
+  min-height: 58px;
   margin: 14px 28px 0;
   display: flex;
   align-items: center;
@@ -675,6 +556,7 @@
 .health-disclaimer > span {
   width: 24px;
   height: 24px;
+  flex: 0 0 auto;
   display: grid;
   place-items: center;
   border: 1px solid var(--line-3);
@@ -697,15 +579,16 @@
    ========================================================================== */
 
 .insight-filter {
-  height: 64px;
+  min-height: 64px;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   padding: 0 28px;
 }
 
 .insight-filter button {
-  height: 32px;
+  min-height: 32px;
   border: 1px solid var(--line-2);
   background: var(--surface);
   color: var(--text-3);
@@ -723,19 +606,20 @@
 
 .insights-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   padding: 0 28px;
 }
 
 .insight-card {
-  height: 280px;
+  min-height: 280px;
   padding: 16px;
 }
 
 .insight-card__top {
   display: flex;
   justify-content: space-between;
+  gap: 10px;
 }
 
 .insight-card__top > span {
@@ -744,7 +628,7 @@
 }
 
 .insight-card__top em {
-  height: 22px;
+  min-height: 22px;
   border: 1px solid var(--gilt-line);
   border-radius: 10px;
   padding: 3px 7px;
@@ -754,13 +638,13 @@
 }
 
 .insight-card h2 {
-  height: 64px;
+  min-height: 64px;
   margin: 12px 0 8px;
   font: 600 20px/1.25 var(--f-display);
 }
 
 .insight-card p {
-  height: 98px;
+  min-height: 98px;
   margin: 0;
   color: var(--text-3);
   font-size: 11px;
@@ -770,6 +654,7 @@
 .insight-card__foot {
   display: flex;
   justify-content: space-between;
+  gap: 10px;
   border-top: 1px solid var(--line);
   padding-top: 10px;
   color: var(--text-4);
@@ -799,7 +684,7 @@
 
 .settings-nav button {
   width: 100%;
-  height: 40px;
+  min-height: 40px;
   border: 0;
   border-left: 2px solid transparent;
   background: transparent;
@@ -819,13 +704,15 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .privacy-banner {
-  height: 130px;
+  min-height: 130px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 18px;
   padding: 18px;
 }
 
@@ -844,6 +731,7 @@
 .privacy-lock {
   width: 46px;
   height: 46px;
+  flex: 0 0 auto;
   display: grid;
   place-items: center;
   border: 1px solid var(--gilt-line);
@@ -852,10 +740,11 @@
 }
 
 .settings-row {
-  height: 72px;
+  min-height: 72px;
   display: grid;
-  grid-template-columns: 1fr 130px 30px;
+  grid-template-columns: minmax(0, 1fr) 130px 30px;
   align-items: center;
+  gap: 10px;
   padding: 10px 14px;
 }
 
@@ -882,46 +771,55 @@
 }
 
 /* ==========================================================================
-   Responsive adjustments
+   Responsive Adjustments
    ========================================================================== */
 
 @media (max-width: 1100px) {
   .insights-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .insights-grid article:last-child {
-    display: none;
+  .health-layout {
+    grid-template-columns: minmax(0, 1fr) 240px;
   }
 
-  .directory-table__head,
-  .directory-row {
-    grid-template-columns:
-      minmax(200px, 1.5fr)
-      1fr
-      0.8fr
-      80px
-      24px;
+  .generation-row {
+    grid-template-columns: 90px minmax(0, 1fr);
   }
 
-  .directory-table__head span:nth-child(4),
-  .directory-row > span:nth-child(4) {
-    display: none;
+  .condition-tags {
+    grid-column: 2;
+    justify-content: flex-start;
+    padding-bottom: 8px;
   }
 }
 
 @media (max-width: 800px) {
   .page-heading {
-    height: 76px;
+    min-height: 76px;
     padding: 0 16px;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
   }
 
   .profile-header {
-    padding: 0 16px;
+    min-height: 120px;
+    padding: 16px;
+  }
+
+  .profile-photo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .profile-identity h1 {
+    font-size: 25px;
   }
 
   .profile-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 12px 16px;
   }
 
@@ -929,60 +827,43 @@
     display: none;
   }
 
-  .directory-table {
-    margin: 0 16px;
+  .connection-selectors {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin: 12px 16px;
   }
 
-  .directory-tools {
-    padding: 0 16px;
-  }
-
-  .directory-tools .filter {
-    display: none;
-  }
-
-  .directory-table__head,
-  .directory-row {
-    grid-template-columns:
-      minmax(180px, 1.5fr)
-      1fr
-      70px
-      24px;
-  }
-
-  .directory-table__head span:nth-child(3),
-  .directory-row > span:nth-child(3) {
-    display: none;
+  .connection-vs {
+    margin: 0 auto;
   }
 
   .connection-layout,
   .health-layout,
   .settings-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 0 16px;
   }
 
-  .alternate-paths,
-  .blood-group {
+  .alternate-paths {
     display: none;
   }
 
   .health-metrics {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 12px 16px;
   }
 
-  .health-metrics article:nth-child(n + 3) {
+  .blood-group {
     display: none;
+  }
+
+  .health-disclaimer {
+    margin: 14px 16px 0;
   }
 
   .insights-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 0 16px;
-  }
-
-  .insights-grid article:nth-child(n + 2) {
-    display: none;
   }
 
   .settings-nav {
@@ -991,5 +872,65 @@
 
   .insight-filter {
     padding: 0 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .profile-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .profile-section {
+    grid-template-columns: 38px minmax(0, 1fr) 30px;
+    gap: 6px;
+  }
+
+  .profile-section .status {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 4px;
+  }
+
+  .connection-selectors article {
+    padding: 0 4px;
+  }
+
+  .health-metrics strong {
+    font-size: 25px;
+  }
+
+  .generation-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .condition-tags {
+    grid-column: auto;
+  }
+
+  .privacy-banner {
+    align-items: flex-start;
+  }
+
+  .settings-row {
+    grid-template-columns: minmax(0, 1fr) 30px;
+  }
+
+  .settings-row > span {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .settings-row button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 }
