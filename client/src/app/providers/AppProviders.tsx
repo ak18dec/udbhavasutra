@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { TooltipProvider } from '@/components/ui/tooltip'
 
 type AppProvidersProps = {
   children: ReactNode
@@ -30,7 +31,9 @@ function AppProviders({ children }: AppProvidersProps) {
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
+      <TooltipProvider>
+        {children}
+      </TooltipProvider>
     </ThemeContext.Provider>
   )
 }

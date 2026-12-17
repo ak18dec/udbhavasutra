@@ -1,215 +1,509 @@
-/* global styles and imports */
 /* ==========================================================================
-   Udbhavasutra — Application Stylesheet (Light & Dark Themes)
+   Udbhavasutra Design System
+   shadcn/ui + Base UI | Tailwind CSS v4
+   Parchment Light (default) / Obsidian Dark
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap');
+
+/* --------------------------------------------------------------------------
+   1. Imports
+   -------------------------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap');
 
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 
-@custom-variant dark (&:is(.dark *));
-/* --------------------------------------------------------------------------
-   1. Theme-Invariant Tokens (Typography, Spacing, Shape, Motion)
-   -------------------------------------------------------------------------- */
-:root {
-  /* Font Stacks */
-  --f-display: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
-  --f-serif: 'Source Serif 4', Georgia, serif;
-  --f-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  --f-deva: 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', serif;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-  /* Invariant Obsidian Stage */
+
+/* --------------------------------------------------------------------------
+   2. Foundation Tokens
+   Non-color design tokens
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-deva: 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', serif;
+
+  /* Invariant */
   --obsidian: #090807;
 
-  /* Spacing & Layout Scale */
+  /* Layout */
   --gutter-xs: 6px;
   --gutter-sm: 10px;
   --gutter-md: 12px;
   --gutter-lg: 20px;
   --gutter-xl: 28px;
+  --gutter: clamp(1.25rem, 3vw, 3.5rem);
+
   --section: 40px;
   --page-bottom: 96px;
   --maxw: 1720px;
+
   --nav-bar: 60px;
   --drawer-w: min(460px, 100vw);
 
-  /* Radii */
-  --r-xs: 1px;
-  --r: 2px;
-  --r-md: 10px;
-  --r-full: 999px;
+  /* Shape */
+  --radius: 2px;
+  --radius-xs: 1px;
+  --radius-md: 10px;
+  --radius-full: 999px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
   --ease-draw: cubic-bezier(0.6, 0.1, 0.2, 1);
-  --dur-state: 150ms;
-  --dur-surface: 220ms;
-  --dur-drawer: 340ms;
-  --dur-hero: 700ms;
-  --dur-constellation: 1400ms;
-  --dur-cosmos: 2400ms;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-drawer: 340ms;
+  --duration-hero: 700ms;
+  --duration-constellation: 1400ms;
+  --duration-cosmos: 2400ms;
+
+  /* Safe Areas */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
 }
 
+
 /* --------------------------------------------------------------------------
-   2. Light Mode — Warm Parchment (:root default & [data-theme="light"])
+   3. Light Theme — Parchment
+   Default theme
    -------------------------------------------------------------------------- */
+
 :root,
-[data-theme='light'] {
+[data-theme="light"] {
   color-scheme: light;
 
-  /* Grounds & Surfaces */
-  --bg: #f1ebdf;
-  --bg-2: #ebe4d6;
-  --surface: #f8f4ec;
-  --surface-2: #efe8db;
-  --surface-3: #e5dccb;
+  /* Core */
+  --background: #F1EBDF;
+  --foreground: #1C1813;
 
-  /* Text Hierarchy */
-  --text: #1c1813;
-  --text-hero: #1c1813;
-  --text-what: #2a241c;
-  --text-2: #463e33;
-  --text-3: #716756;
-  --text-4: #a39883;
+  /* Cards and Surfaces */
+  --card: #F8F4EC;
+  --card-foreground: #1C1813;
 
-  /* Accents & Semantic Roles */
-  --primary: #8e6a24;
-  --on-primary: #f7f4ed;
-  --gilt: #8e6a24;
-  --gilt-2: #6f5016;
-  --vermilion: #ad4426;
-  --causal: #ad4426;
-  --review: #a7701a;
-  --structural: #6b7780;
-  --bridge: #8e6a24;
-  --semantic: #3f6f5c;
+  --popover: #F8F4EC;
+  --popover-foreground: #1C1813;
 
-  /* Translucent Hairlines & Tints */
-  --line: rgba(40, 32, 20, 0.08);
-  --line-2: rgba(40, 32, 20, 0.15);
-  --line-3: rgba(40, 32, 20, 0.28);
-  --gilt-soft: rgba(142, 106, 36, 0.1);
-  --gilt-line: rgba(142, 106, 36, 0.45);
-  --vermilion-soft: rgba(173, 68, 38, 0.1);
+  /* Primary — Gilt */
+  --primary: #8E6A24;
+  --primary-foreground: #F7F4ED;
 
-  /* Knowledge Graph Entity Tokens */
-  --k-person: #3a3026;
-  --k-group: #4f6e3a;
-  --k-lineage: #7d4f6a;
-  --k-place: #2f6580;
-  --k-object: #3b7360;
-  --k-concept: #5a4aa0;
-  --k-event: #8a6020;
-  --k-text: #8e6a24;
-  --k-story: #8f5a3c;
-  --k-practice: #2f7768;
-  --k-hub: #8e6a24;
-  --k-other: #6d6553;
+  /* Secondary */
+  --secondary: #EBE4D6;
+  --secondary-foreground: #463E33;
 
-  /* Floating Overlay Shadow */
-  --shadow: 0 30px 70px -40px rgba(60, 40, 10, 0.35), 0 1px 6px -2px rgba(60, 40, 10, 0.15);
+  /* Muted */
+  --muted: #EFE8DB;
+  --muted-foreground: #716756;
+
+  /* Accent */
+  --accent: rgba(142, 106, 36, 0.1);
+  --accent-foreground: #1C1813;
+
+  /* Destructive — Vermilion */
+  --destructive: #AD4426;
+
+  /* Borders and Inputs */
+  --border: rgba(40, 32, 20, 0.15);
+  --input: rgba(40, 32, 20, 0.15);
+  --ring: #8E6A24;
+
+  /* Additional Surface Levels */
+  --surface-2: #EFE8DB;
+  --surface-3: #E5DCCB;
+
+  /* Extended Text Hierarchy */
+  --text-secondary: #463E33;
+  --text-tertiary: #716756;
+  --text-placeholder: #A39883;
+
+  /* Extended Semantic Colors */
+  --color-gilt: #8E6A24;
+  --color-gilt-strong: #6F5016;
+  --color-vermilion: #AD4426;
+  --color-review: #A7701A;
+  --color-structural: #6B7780;
+  --color-bridge: #8E6A24;
+  --color-semantic: #3F6F5C;
+
+  /* Borders and Tints */
+  --border-subtle: rgba(40, 32, 20, 0.08);
+  --border-strong: rgba(40, 32, 20, 0.28);
+
+  --tint-primary: rgba(142, 106, 36, 0.1);
+  --tint-primary-border: rgba(142, 106, 36, 0.45);
+  --tint-destructive: rgba(173, 68, 38, 0.1);
+
+  /* Charts */
+  --chart-1: #8E6A24;
+  --chart-2: #3F6F5C;
+  --chart-3: #AD4426;
+  --chart-4: #6B7780;
+  --chart-5: #A7701A;
+
+  /* Sidebar */
+  --sidebar: #F8F4EC;
+  --sidebar-foreground: #1C1813;
+  --sidebar-primary: #8E6A24;
+  --sidebar-primary-foreground: #F7F4ED;
+  --sidebar-accent: #EFE8DB;
+  --sidebar-accent-foreground: #1C1813;
+  --sidebar-border: rgba(40, 32, 20, 0.15);
+  --sidebar-ring: #8E6A24;
+
+  /* Scripture Colors */
+  --pk-mahabharata: #A74F28;
+  --pk-ramayana: #3F7D52;
+  --pk-vedas: #A47A22;
+  --pk-bhagavad-gita: #B8650F;
+  --pk-upanishads: #2B7C73;
+  --pk-kashmiri-shaivism: #5F50A6;
+  --pk-ashtavakra-gita: #5E6B7D;
+  --pk-devi-mahatmya: #A63A31;
+  --pk-yoga-sutras: #3A63A3;
+
+  /* Knowledge Graph Entity Colors */
+  --k-person: #3A3026;
+  --k-group: #4F6E3A;
+  --k-lineage: #7D4F6A;
+  --k-place: #2F6580;
+  --k-object: #3B7360;
+  --k-concept: #5A4AA0;
+  --k-event: #8A6020;
+  --k-text: #8E6A24;
+  --k-mech: #AD4426;
+  --k-dilemma: #8D4566;
+  --k-emotion: #3E5AA0;
+  --k-story: #8F5A3C;
+  --k-practice: #2F7768;
+  --k-meter: #6D6553;
+  --k-ascription: #7A6420;
+  --k-theme: #6F5F52;
+  --k-verse: #716756;
+  --k-hub: #8E6A24;
+  --k-other: #6D6553;
+
+  /* Shadow */
+  --shadow:
+    0 30px 70px -40px rgba(60, 40, 10, 0.35),
+    0 1px 6px -2px rgba(60, 40, 10, 0.15);
 }
 
+
 /* --------------------------------------------------------------------------
-   3. Dark Mode — Obsidian & Gilt (.dark & [data-theme="dark"])
+   4. Dark Theme — Obsidian
    -------------------------------------------------------------------------- */
-.dark,
-[data-theme='dark'] {
+
+[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Grounds & Surfaces */
-  --bg: #0b0a08;
-  --bg-2: #100e0b;
-  --surface: #15130f;
-  --surface-2: #1c1914;
-  --surface-3: #25211a;
+  /* Core */
+  --background: #0B0A08;
+  --foreground: #ECE4D1;
 
-  /* Text Hierarchy */
-  --text: #ece4d1;
-  --text-hero: #f3ead6;
-  --text-what: #e8dfca;
-  --text-2: #c3b9a4;
-  --text-3: #8f8775;
-  --text-4: #5f594d;
+  /* Cards and Surfaces */
+  --card: #15130F;
+  --card-foreground: #ECE4D1;
 
-  /* Accents & Semantic Roles */
-  --primary: #c9a45c;
-  --on-primary: #0b0a08;
-  --gilt: #c9a45c;
-  --gilt-2: #e3c584;
-  --vermilion: #d2643f;
-  --causal: #d2643f;
-  --review: #d9a24a;
-  --structural: #7e8a92;
-  --bridge: #c9a45c;
-  --semantic: #8fb5a3;
+  --popover: #15130F;
+  --popover-foreground: #ECE4D1;
 
-  /* Translucent Hairlines & Tints */
-  --line: rgba(232, 221, 196, 0.075);
-  --line-2: rgba(232, 221, 196, 0.14);
-  --line-3: rgba(232, 221, 196, 0.26);
-  --gilt-soft: rgba(201, 164, 92, 0.12);
-  --gilt-line: rgba(201, 164, 92, 0.45);
-  --vermilion-soft: rgba(210, 100, 63, 0.13);
+  /* Primary — Gilt */
+  --primary: #C9A45C;
+  --primary-foreground: #0B0A08;
 
-  /* Knowledge Graph Entity Tokens */
-  --k-person: #e6dccb;
-  --k-group: #a8c28f;
-  --k-lineage: #c7a3b8;
-  --k-place: #8fb6c9;
-  --k-object: #9fc7b5;
-  --k-concept: #b4a3e3;
-  --k-event: #d9b47a;
-  --k-text: #c9a45c;
-  --k-story: #e0b9a0;
-  --k-practice: #a3d2c8;
-  --k-hub: #e3c584;
-  --k-other: #9a927f;
+  /* Secondary */
+  --secondary: #100E0B;
+  --secondary-foreground: #C3B9A4;
 
-  /* Floating Overlay Shadow */
-  --shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9), 0 2px 10px -2px rgba(0, 0, 0, 0.5);
+  /* Muted */
+  --muted: #1C1914;
+  --muted-foreground: #8F8775;
+
+  /* Accent */
+  --accent: rgba(201, 164, 92, 0.12);
+  --accent-foreground: #ECE4D1;
+
+  /* Destructive — Vermilion */
+  --destructive: #D2643F;
+
+  /* Borders and Inputs */
+  --border: rgba(232, 221, 196, 0.14);
+  --input: rgba(232, 221, 196, 0.14);
+  --ring: #C9A45C;
+
+  /* Additional Surface Levels */
+  --surface-2: #1C1914;
+  --surface-3: #25211A;
+
+  /* Extended Text Hierarchy */
+  --text-secondary: #C3B9A4;
+  --text-tertiary: #8F8775;
+  --text-placeholder: #5F594D;
+
+  /* Extended Semantic Colors */
+  --color-gilt: #C9A45C;
+  --color-gilt-strong: #E3C584;
+  --color-vermilion: #D2643F;
+  --color-review: #D9A24A;
+  --color-structural: #7E8A92;
+  --color-bridge: #C9A45C;
+  --color-semantic: #8FB5A3;
+
+  /* Borders and Tints */
+  --border-subtle: rgba(232, 221, 196, 0.075);
+  --border-strong: rgba(232, 221, 196, 0.26);
+
+  --tint-primary: rgba(201, 164, 92, 0.12);
+  --tint-primary-border: rgba(201, 164, 92, 0.45);
+  --tint-destructive: rgba(210, 100, 63, 0.13);
+
+  /* Charts */
+  --chart-1: #C9A45C;
+  --chart-2: #8FB5A3;
+  --chart-3: #D2643F;
+  --chart-4: #7E8A92;
+  --chart-5: #D9A24A;
+
+  /* Sidebar */
+  --sidebar: #15130F;
+  --sidebar-foreground: #ECE4D1;
+  --sidebar-primary: #C9A45C;
+  --sidebar-primary-foreground: #0B0A08;
+  --sidebar-accent: #1C1914;
+  --sidebar-accent-foreground: #ECE4D1;
+  --sidebar-border: rgba(232, 221, 196, 0.14);
+  --sidebar-ring: #C9A45C;
+
+  /* Scripture Colors */
+  --pk-mahabharata: #C8693F;
+  --pk-ramayana: #61A072;
+  --pk-vedas: #D4A54B;
+  --pk-bhagavad-gita: #E38D34;
+  --pk-upanishads: #4FA59B;
+  --pk-kashmiri-shaivism: #9183D0;
+  --pk-ashtavakra-gita: #C5CDD8;
+  --pk-devi-mahatmya: #C4534A;
+  --pk-yoga-sutras: #5B82B8;
+
+  /* Knowledge Graph Entity Colors */
+  --k-person: #E6DCCB;
+  --k-group: #A8C28F;
+  --k-lineage: #C7A3B8;
+  --k-place: #8FB6C9;
+  --k-object: #9FC7B5;
+  --k-concept: #B4A3E3;
+  --k-event: #D9B47A;
+  --k-text: #C9A45C;
+  --k-mech: #E07A55;
+  --k-dilemma: #D79BB4;
+  --k-emotion: #9DB3E8;
+  --k-story: #E0B9A0;
+  --k-practice: #A3D2C8;
+  --k-meter: #A8A08C;
+  --k-ascription: #C9B27A;
+  --k-theme: #B9A99A;
+  --k-verse: #8F8775;
+  --k-hub: #E3C584;
+  --k-other: #9A927F;
+
+  /* Shadow */
+  --shadow:
+    0 40px 90px -40px rgba(0, 0, 0, 0.9),
+    0 2px 10px -2px rgba(0, 0, 0, 0.5);
 }
 
+
 /* --------------------------------------------------------------------------
-   4. Base Document & Accessibility Defaults
+   5. Tailwind v4 Theme Mapping
    -------------------------------------------------------------------------- */
+
+@theme inline {
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+
+  /* Semantic Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Invariant Obsidian Stages
+   Always dark, irrespective of application theme
+   -------------------------------------------------------------------------- */
+
+.obsidian,
+.studio-canvas {
+  color-scheme: dark;
+
+  --background: #0B0A08;
+  --foreground: #ECE4D1;
+
+  --card: #15130F;
+  --card-foreground: #ECE4D1;
+
+  --popover: #15130F;
+  --popover-foreground: #ECE4D1;
+
+  --primary: #C9A45C;
+  --primary-foreground: #0B0A08;
+
+  --secondary: #100E0B;
+  --secondary-foreground: #C3B9A4;
+
+  --muted: #1C1914;
+  --muted-foreground: #8F8775;
+
+  --accent: rgba(201, 164, 92, 0.12);
+  --accent-foreground: #ECE4D1;
+
+  --destructive: #D2643F;
+
+  --border: rgba(232, 221, 196, 0.14);
+  --input: rgba(232, 221, 196, 0.14);
+  --ring: #C9A45C;
+
+  --surface-2: #1C1914;
+  --surface-3: #25211A;
+
+  --text-secondary: #C3B9A4;
+  --text-tertiary: #8F8775;
+  --text-placeholder: #5F594D;
+
+  --color-gilt: #C9A45C;
+  --color-gilt-strong: #E3C584;
+  --color-vermilion: #D2643F;
+  --color-review: #D9A24A;
+  --color-structural: #7E8A92;
+  --color-bridge: #C9A45C;
+  --color-semantic: #8FB5A3;
+
+  --border-subtle: rgba(232, 221, 196, 0.075);
+  --border-strong: rgba(232, 221, 196, 0.26);
+
+  --tint-primary: rgba(201, 164, 92, 0.12);
+  --tint-primary-border: rgba(201, 164, 92, 0.45);
+  --tint-destructive: rgba(210, 100, 63, 0.13);
+
+  --chart-1: #C9A45C;
+  --chart-2: #8FB5A3;
+  --chart-3: #D2643F;
+  --chart-4: #7E8A92;
+  --chart-5: #D9A24A;
+
+  --sidebar: #15130F;
+  --sidebar-foreground: #ECE4D1;
+  --sidebar-primary: #C9A45C;
+  --sidebar-primary-foreground: #0B0A08;
+  --sidebar-accent: #1C1914;
+  --sidebar-accent-foreground: #ECE4D1;
+  --sidebar-border: rgba(232, 221, 196, 0.14);
+  --sidebar-ring: #C9A45C;
+
+  --pk-mahabharata: #C8693F;
+  --pk-ramayana: #61A072;
+  --pk-vedas: #D4A54B;
+  --pk-bhagavad-gita: #E38D34;
+  --pk-upanishads: #4FA59B;
+  --pk-kashmiri-shaivism: #9183D0;
+  --pk-ashtavakra-gita: #C5CDD8;
+  --pk-devi-mahatmya: #C4534A;
+  --pk-yoga-sutras: #5B82B8;
+
+  --k-person: #E6DCCB;
+  --k-group: #A8C28F;
+  --k-lineage: #C7A3B8;
+  --k-place: #8FB6C9;
+  --k-object: #9FC7B5;
+  --k-concept: #B4A3E3;
+  --k-event: #D9B47A;
+  --k-text: #C9A45C;
+  --k-mech: #E07A55;
+  --k-dilemma: #D79BB4;
+  --k-emotion: #9DB3E8;
+  --k-story: #E0B9A0;
+  --k-practice: #A3D2C8;
+  --k-meter: #A8A08C;
+  --k-ascription: #C9B27A;
+  --k-theme: #B9A99A;
+  --k-verse: #8F8775;
+  --k-hub: #E3C584;
+  --k-other: #9A927F;
+
+  --shadow:
+    0 40px 90px -40px rgba(0, 0, 0, 0.9),
+    0 2px 10px -2px rgba(0, 0, 0, 0.5);
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Base Document
+   -------------------------------------------------------------------------- */
+
 *,
 *::before,
 *::after {
@@ -217,33 +511,36 @@
 }
 
 html {
-  font-family: var(--f-sans);
-  background-color: var(--bg);
-  color: var(--text);
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--f-sans);
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.55;
-  transition: background-color var(--dur-surface) var(--ease-out),
-              color var(--dur-surface) var(--ease-out);
+
+  transition:
+    background-color var(--duration-normal) var(--ease-out),
+    color var(--duration-normal) var(--ease-out);
 }
 
 ::selection {
-  background-color: var(--surface-3);
-  color: var(--text-hero);
+  background: var(--accent);
+  color: var(--foreground);
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--primary);
+  outline: 1.5px solid var(--ring);
   outline-offset: 2px;
 }
 
@@ -251,127 +548,119 @@ body {
   display: none !important;
 }
 
+
 /* --------------------------------------------------------------------------
-   5. Typography & Editorial Primitives
+   8. Typography Utilities
    -------------------------------------------------------------------------- */
+
 .font-display {
-  font-family: var(--f-display);
+  font-family: var(--font-display);
 }
 
 .font-serif {
-  font-family: var(--f-serif);
+  font-family: var(--font-serif);
 }
 
 .font-mono {
-  font-family: var(--f-mono);
+  font-family: var(--font-mono);
 }
 
 .font-deva {
-  font-family: var(--f-deva);
+  font-family: var(--font-deva);
 }
 
 .eyebrow {
-  font-family: var(--f-sans);
+  color: var(--primary);
+  font-family: var(--font-sans);
   font-size: 10.5px;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--primary);
 }
 
 .num {
-  font-family: var(--f-display);
+  font-family: var(--font-display);
   font-weight: 600;
   font-variant-numeric: lining-nums tabular-nums;
 }
+
+
+/* --------------------------------------------------------------------------
+   9. Editorial Primitives
+   -------------------------------------------------------------------------- */
 
 .locus {
   display: inline-flex;
   align-items: center;
   padding: 2px 6px;
-  border-radius: var(--r);
-  border: 1px solid var(--line-2);
-  background-color: var(--surface-2);
-  font-family: var(--f-mono);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.01em;
-  color: var(--text-2);
 }
 
 .kbd {
   display: inline-flex;
   align-items: center;
   padding: 2px 5px;
-  border-radius: var(--r);
-  border: 1px solid var(--line-2);
-  background-color: var(--bg-2);
-  font-family: var(--f-mono);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 500;
   line-height: 1;
-  color: var(--text-3);
 }
 
+
 /* --------------------------------------------------------------------------
-   6. Surfaces, Bookplates & Interactive Controls
+   10. Surfaces and Bookplates
    -------------------------------------------------------------------------- */
+
 .plate {
   position: relative;
-  background-color: var(--surface);
-  border: 1px solid var(--line-2);
-  border-radius: var(--r);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
 }
 
 .plate.bookplate::after {
-  content: '';
   position: absolute;
   inset: 5px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-xs);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  content: '';
   pointer-events: none;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: var(--r);
-  border: 1px solid var(--line-2);
-  background-color: var(--surface);
-  color: var(--text);
-  font-family: var(--f-sans);
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color var(--dur-state) ease,
-              border-color var(--dur-state) ease,
-              color var(--dur-state) ease;
-}
-
-.btn:hover {
-  border-color: var(--primary);
-}
-
-.btn.solid {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: var(--on-primary);
-}
-
-.btn.solid:hover {
-  border-color: var(--gilt-2);
-  background-color: var(--gilt-2);
-}
 
 /* --------------------------------------------------------------------------
-   7. Reduced Motion
+   11. Responsive Layout
    -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  :root {
+    --nav-bar: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --section: 32px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   12. Reduced Motion
+   -------------------------------------------------------------------------- */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -383,91 +672,21 @@ body {
   }
 }
 
-@theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: 'Inter Variable', sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
+/* --------------------------------------------------------------------------
+   13. shadcn Base Layer
+   -------------------------------------------------------------------------- */
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+
   html {
     @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
   }
 }
