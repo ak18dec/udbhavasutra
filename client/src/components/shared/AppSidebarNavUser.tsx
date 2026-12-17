@@ -120,7 +120,7 @@ export default function AppSidebarNavUser({ user, onSignOut }: NavUserProps) {
               </DropdownMenuItem>
 
               <DropdownMenuItem
-                render={<Link to="/app/settings" onClick={handleNavigation} />}
+                render={<Link to="/app/administration/settings" onClick={handleNavigation} />}
               >
                 <Settings />
                 Archive Settings

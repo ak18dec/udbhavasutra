@@ -125,48 +125,48 @@ export const router = createBrowserRouter([
             Component: InsightsPage,
             handle: { breadcrumb: 'Family Insights' },
           },
-          // {
-          //   path: 'places',
-          //   Component: PlacesPage,
-          //   handle: { breadcrumb: 'Places & Migration' },
-          // },
-          // {
-          //   path: 'reports',
-          //   Component: FamilyReportsPage,
-          //   handle: { breadcrumb: 'Family Reports' },
-          // },
+          {
+            path: 'places',
+            Component: NotFoundPage, //PlacesPage,
+            handle: { breadcrumb: 'Places & Migration' },
+          },
+          {
+            path: 'reports',
+            Component: NotFoundPage, //FamilyReportsPage,
+            handle: { breadcrumb: 'Family Reports' },
+          },
         ],
       },
       {
         path: 'archive',
         handle: { breadcrumb: 'Archive' },
         children: [
-          // {
-          //   path: 'sources',
-          //   Component: DataSourcesPage,
-          //   handle: { breadcrumb: 'Data Sources' },
-          // },
-          // {
-          //   path: 'quality',
-          //   Component: DataQualityPage,
-          //   handle: { breadcrumb: 'Data Quality' },
-          // },
-          // {
-          //   path: 'preservation',
-          //   Component: PreservationPage,
-          //   handle: { breadcrumb: 'Preservation' },
-          // },
+          {
+            path: 'sources',
+            Component: NotFoundPage, //DataSourcesPage,
+            handle: { breadcrumb: 'Data Sources' },
+          },
+          {
+            path: 'quality',
+            Component: NotFoundPage, //DataQualityPage,
+            handle: { breadcrumb: 'Data Quality' },
+          },
+          {
+            path: 'preservation',
+            Component: NotFoundPage, //PreservationPage,
+            handle: { breadcrumb: 'Preservation' },
+          },
         ],
       },
       {
         path: 'administration',
         handle: { breadcrumb: 'Administration' },
         children: [
-          // {
-          //   path: 'collaborations',
-          //   Component: CollaborationsPage,
-          //   handle: { breadcrumb: 'Collaborations' },
-          // },
+          {
+            path: 'collaborations',
+            Component: NotFoundPage, //CollaborationsPage,
+            handle: { breadcrumb: 'Collaborations' },
+          },
           {
             path: 'settings',
             Component: SettingsPage,
