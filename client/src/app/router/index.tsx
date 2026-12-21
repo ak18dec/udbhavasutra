@@ -6,6 +6,8 @@ import { AppLayout } from "@/layouts/AppLayout";
 
 import { LandingPage } from "@/features/landing/pages/LandingPage";
 import { LoginPage } from "@/features/auth/pages/LoginPage";
+import { ForgotPasswordPage } from "@/features/auth/pages/ForgotPasswordPage";
+import { ResetPasswordPage } from "@/features/auth/pages/ResetPasswordPage";
 import { OnboardingPage } from "@/features/onboarding/pages/OnboardingPage";
 
 import { OverviewPage } from "@/features/overview/pages/OverviewPage";
@@ -44,13 +46,20 @@ export const router = createBrowserRouter([
 
   // Authentication pages
   {
-    path: "/login",
     Component: AuthLayout,
     children: [
       {
-        index: true,
+        path: "/login",
         Component: LoginPage,
       },
+      {
+        path: "forgot-password",
+        Component: ForgotPasswordPage, // ForgotPasswordPage,
+      },
+      {
+        path: "reset-password",
+        Component: ResetPasswordPage, // ResetPasswordPage,
+      }
     ],
   },
 
