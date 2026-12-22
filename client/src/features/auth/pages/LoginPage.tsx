@@ -4,7 +4,7 @@ import {
   Eye,
   EyeOff,
   KeyRound,
-  LockKeyhole,
+  ShieldLock,
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -411,9 +411,9 @@ export function LoginPage() {
             </form>
 
             {/* Trust footer */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5DCCB] pt-4 font-mono text-[10.5px] text-[#716756]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5DCCB] pt-4 font-sans text-[10.5px] text-[#716756]">
               <span className="inline-flex items-center gap-1.5">
-                <LockKeyhole className="size-3.5 text-[#3F6F5C]" />
+                <ShieldLock size={14} />
                 Private by default
               </span>
 

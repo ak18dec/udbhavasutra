@@ -160,7 +160,7 @@ export function OverviewPage() {
                 Namaste, Aarav Deshmukh
               </h1>
 
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 Your personal archive and 4-generation family knowledge graph
                 {' · '}Private by default
               </p>
@@ -213,7 +213,7 @@ export function OverviewPage() {
                 </span>
 
                 <h2 className="mt-1 font-display text-lg font-semibold text-(--foreground)">
-                  4 Generations · Centered on Aarav Deshmukh
+                  <span className="font-serif font-normal">4</span> Generations · Centered on Aarav Deshmukh
                 </h2>
               </div>
 
