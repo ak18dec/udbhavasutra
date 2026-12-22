@@ -5,13 +5,13 @@ import { OnboardingProgress } from "@/features/onboarding/components/OnboardingP
 
 export function OnboardingLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F1EBDF] font-body text-[#1C1813] antialiased">
+    <div className="flex min-h-dvh flex-col bg-[#F1EBDF] font-body text-[#1C1813] antialiased">
       <OnboardingHeader />
 
       <OnboardingProgress />
 
-      <main className="flex-1 px-5 py-8 sm:px-7 sm:py-12">
-        <div className="mx-auto w-full max-w-4xl">
+      <main className="min-h-0 flex-1 px-5 py-4 sm:px-7 sm:py-5 lg:py-6">
+        <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col">
           <Outlet />
         </div>
       </main>

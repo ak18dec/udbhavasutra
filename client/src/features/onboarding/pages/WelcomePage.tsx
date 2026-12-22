@@ -61,7 +61,7 @@ export function WelcomePage() {
           </em>
         </>
       }
-      description="Every origin has a story. Over the next few steps, you will establish a private, enduring home for your family's lineage, personal profiles, memories, and generational intelligence."
+      description="Every origin has a story. Over the next few steps, you will create a private, enduring home for your family's lineage, profiles, memories, and generational insights."
     >
       {/* Four pillars */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

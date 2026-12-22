@@ -14,8 +14,8 @@ export function OnboardingStepContainer({
   children,
 }: OnboardingStepContainerProps) {
   return (
-    <section className="flex flex-col gap-6 rounded border border-[#E5DCCB] bg-[#F8F4EC] p-6 sm:p-8 md:p-10">
-      <div className="flex flex-col gap-3">
+    <section className="flex flex-col gap-5 rounded border border-[#E5DCCB] bg-[#F8F4EC] p-5 sm:p-6 md:p-7">
+      <div className="flex flex-col gap-2">
         <span className="font-body text-[10.5px] font-medium uppercase tracking-[2.1px] text-[#6F5016]">
           Step {String(step).padStart(2, "0")} of 08 · Guided Setup
         </span>

@@ -32,7 +32,7 @@ export function OnboardingProgress({
 
   return (
     <div className="border-t border-[#E5DCCB] bg-[#EBE4D6]">
-      <div className="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-3 sm:px-7">
+      <div className="mx-auto flex max-w-5xl flex-col gap-1.5 px-5 py-2.5 sm:px-7">
         <div className="flex items-center justify-between gap-2">
           {/* Desktop navigation */}
           <nav
