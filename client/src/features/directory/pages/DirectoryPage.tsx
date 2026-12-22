@@ -61,7 +61,7 @@ function MemberCard({ person }: { person: FamilyMember }) {
 
   return (
     <article
-      className={`flex min-h-[210px] flex-col justify-between gap-5 rounded-lg border bg-card p-4 transition-colors hover:border-primary/40 ${
+      className={`flex min-h-52.5 flex-col justify-between gap-5 rounded-lg border bg-card p-4 transition-colors hover:border-primary/40 ${
         isSelf
           ? 'border-primary/30'
           : isAwaitingReview
@@ -229,7 +229,7 @@ function DirectoryTable({ people }: { people: FamilyMember[] }) {
   )
 }
 
-export function DirectoryPage() {
+export function   DirectoryPage() {
   const [query, setQuery] = useState('')
   const [generation, setGeneration] = useState('all')
   const [provenance, setProvenance] = useState<Provenance>('all')

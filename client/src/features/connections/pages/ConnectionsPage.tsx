@@ -291,7 +291,7 @@ export function ConnectionsPage() {
             Relationship Intelligence Engine
           </span>
 
-          <h1 className="font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+          <h1 className="font-display text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
             Discover How Two People Connect
           </h1>
 
@@ -345,7 +345,7 @@ export function ConnectionsPage() {
               aria-label="Swap Person A and Person B"
               title="Swap people"
             >
-              <ArrowLeftRight className="size-4" />
+              <ArrowLeftRight className="size-4" stroke="currentColor" />
             </Button>
           </div>
 
@@ -374,7 +374,6 @@ export function ConnectionsPage() {
 
           <Button type="submit" className="w-full xl:w-auto">
             Analyze Connection
-            <ArrowRight className="ml-2 size-4" />
           </Button>
         </form>
 
@@ -487,7 +486,7 @@ export function ConnectionsPage() {
                   <span className="text-xs text-muted-foreground">
                     Connections
                   </span>
-                  <strong className="font-serif text-2xl font-semibold text-foreground">
+                  <strong className="font-serif text-2xl font-normal text-foreground">
                     5 Hops
                   </strong>
                 </div>
@@ -496,7 +495,7 @@ export function ConnectionsPage() {
                   <span className="text-xs text-muted-foreground">
                     Gen. Distance
                   </span>
-                  <strong className="font-serif text-2xl font-semibold text-foreground">
+                  <strong className="font-serif text-2xl font-normal text-foreground">
                     +1 Gen
                   </strong>
                 </div>
