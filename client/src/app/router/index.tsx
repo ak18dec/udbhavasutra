@@ -8,7 +8,6 @@ import { LandingPage } from "@/features/landing/pages/LandingPage";
 import { LoginPage } from "@/features/auth/pages/LoginPage";
 import { ForgotPasswordPage } from "@/features/auth/pages/ForgotPasswordPage";
 import { ResetPasswordPage } from "@/features/auth/pages/ResetPasswordPage";
-import { OnboardingPage } from "@/features/onboarding/pages/OnboardingPage";
 
 import { OverviewPage } from "@/features/overview/pages/OverviewPage";
 import { ProfilePage } from "@/features/profile/pages/ProfilePage";
@@ -19,6 +18,15 @@ import { ConnectionsPage } from "@/features/connections/pages/ConnectionsPage";
 import { HealthPage } from "@/features/health/pages/HealthPage";
 import { InsightsPage } from "@/features/insights/pages/InsightsPage";
 import { SettingsPage } from "@/features/settings/pages/SettingsPage";
+import { OnboardingLayout } from "@/layouts/OnboardingLayout";
+import { WelcomePage } from "@/features/onboarding/pages/WelcomePage";
+import { PersonalDetailsPage } from "@/features/onboarding/pages/PersonalDetailsPage";
+import FamilyIdentityPage from "@/features/onboarding/pages/FamilyIdentityPage";
+import ImmediateFamilyPage from "@/features/onboarding/pages/ImmediateFamilyPage";
+import FamilyConnectionsPage from "@/features/onboarding/pages/FamilyConnectionsPage";
+import { ArchivePreferencesPage } from "@/features/onboarding/pages/ArchivePreferencesPage";
+import { ReviewArchivePage } from "@/features/onboarding/pages/ReviewPage";
+import { CompletionPage } from "@/features/onboarding/pages/CompletionPage";
 
 // Temporary 404 page
 function NotFoundPage() {
@@ -49,16 +57,16 @@ export const router = createBrowserRouter([
     Component: AuthLayout,
     children: [
       {
-        path: "/login",
+        path: "login",
         Component: LoginPage,
       },
       {
         path: "forgot-password",
-        Component: ForgotPasswordPage, // ForgotPasswordPage,
+        Component: ForgotPasswordPage,
       },
       {
         path: "reset-password",
-        Component: ResetPasswordPage, // ResetPasswordPage,
+        Component: ResetPasswordPage,
       }
     ],
   },
@@ -66,7 +74,41 @@ export const router = createBrowserRouter([
   // Onboarding
   {
     path: "/onboarding",
-    Component: OnboardingPage,
+    Component: OnboardingLayout,
+    children: [
+      {
+        index: true,
+        Component: WelcomePage,
+      },
+      {
+        path: "personal",
+        Component: PersonalDetailsPage,
+      },
+      {
+        path: "identity",
+        Component: FamilyIdentityPage,
+      },
+      {
+        path: "family",
+        Component: ImmediateFamilyPage,
+      },
+      {
+        path: "connections",
+        Component: FamilyConnectionsPage,
+      },
+      {
+        path: "preferences",
+        Component: ArchivePreferencesPage,
+      },
+      {
+        path: "review",
+        Component: ReviewArchivePage,
+      },
+      {
+        path: "complete",
+        Component: CompletionPage,
+      }
+    ]
   },
 
   // Application pages
