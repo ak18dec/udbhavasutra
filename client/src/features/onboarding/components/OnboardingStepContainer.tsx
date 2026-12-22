@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
 interface OnboardingStepContainerProps {
@@ -5,6 +6,8 @@ interface OnboardingStepContainerProps {
   title: ReactNode;
   description?: ReactNode;
   children: ReactNode;
+  footer?: ReactNode;
+  footerBorder?: boolean;
 }
 
 export function OnboardingStepContainer({
@@ -12,9 +15,11 @@ export function OnboardingStepContainer({
   title,
   description,
   children,
+  footer,
+  footerBorder = true,
 }: OnboardingStepContainerProps) {
   return (
-    <section className="flex flex-col gap-5 rounded border border-[#E5DCCB] bg-[#F8F4EC] p-5 sm:p-6 md:p-7">
+    <section className="flex flex-col gap-5 rounded-sm border border-[#E5DCCB] bg-[#F8F4EC] p-5 sm:p-6 md:p-7">
       <div className="flex flex-col gap-2">
         <span className="font-body text-[10.5px] font-medium uppercase tracking-[2.1px] text-[#6F5016]">
           Step {String(step).padStart(2, "0")} of 08 · Guided Setup
@@ -32,6 +37,15 @@ export function OnboardingStepContainer({
       </div>
 
       {children}
+
+      <footer
+        className={cn(
+          "flex flex-col-reverse items-start justify-between gap-3 sm:flex-row sm:items-center pt-4",
+          footerBorder && "border-t border-[#E5DCCB]",
+        )}
+      >
+        {footer}
+      </footer>
     </section>
   );
 }

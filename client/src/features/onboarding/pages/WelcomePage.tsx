@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { OnboardingFeatureCard } from "@/features/onboarding/components/OnboardingFeatureCard";
 import { OnboardingNotice } from "@/features/onboarding/components/OnboardingNotice";
 import { OnboardingStepContainer } from "@/features/onboarding/components/OnboardingStepContainer";
+import { OnboardingFooter } from "../components/OnboardingFooter";
 
 const features = [
   {
@@ -62,6 +63,15 @@ export function WelcomePage() {
         </>
       }
       description="Every origin has a story. Over the next few steps, you will create a private, enduring home for your family's lineage, profiles, memories, and generational insights."
+      footerBorder={false}
+      footer={
+        <OnboardingFooter
+          showBack={false}
+          continueLabel="Create My Family Archive"
+          onContinue={handleContinue}
+          statusText="Signed in · Your archive is private"
+        />
+      }
     >
       {/* Four pillars */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -84,22 +94,6 @@ export function WelcomePage() {
         You can skip optional details, mark uncertain ties as unconfirmed,
         and add or update anything later.
       </OnboardingNotice>
-
-      {/* Bottom actions */}
-      <div className="flex flex-col-reverse items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
-        <span className="font-mono text-[10.5px] text-[#716756]">
-          Signed in · Your archive is private
-        </span>
-
-        <Button
-          type="button"
-          onClick={handleContinue}
-          className="h-auto w-full gap-3 rounded-sm border border-[#8E6A24] bg-[#8E6A24] px-6 py-3 font-body text-xs font-medium text-[#F7F4ED] shadow-none hover:bg-[#6F5016] sm:w-auto"
-        >
-          Create My Family Archive
-          <ArrowRight className="size-4" />
-        </Button>
-      </div>
     </OnboardingStepContainer>
   );
 }

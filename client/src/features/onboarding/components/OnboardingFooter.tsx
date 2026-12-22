@@ -1,15 +1,18 @@
+
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 
 import { Button } from "@/components/ui/button";
 
 interface OnboardingFooterProps {
-  backTo: string;
+  backTo?: string;
   backLabel?: string;
   continueLabel?: string;
   formId?: string;
   onContinue?: () => void;
   isContinueDisabled?: boolean;
+  showBack?: boolean;
+  statusText?: string;
 }
 
 export function OnboardingFooter({
@@ -19,10 +22,12 @@ export function OnboardingFooter({
   formId,
   onContinue,
   isContinueDisabled = false,
+  showBack = true,
+  statusText = "Your progress will be saved",
 }: OnboardingFooterProps) {
   return (
-    <footer className="sticky bottom-0 z-20 border-t border-[#E5DCCB] bg-[#F8F4EC]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-4 sm:px-7">
+    <>
+      {showBack && backTo && (
         <Button
           variant="outline"
           render={<Link to={backTo} />}
@@ -31,22 +36,24 @@ export function OnboardingFooter({
           <ArrowLeft className="size-4" />
           {backLabel}
         </Button>
+      )}
 
+      {statusText && (
         <span className="hidden font-mono text-[10.5px] text-[#716756] sm:inline">
-          Your progress will be saved
+          {statusText}
         </span>
+      )}
 
-        <Button
-          type={formId ? "submit" : "button"}
-          form={formId}
-          onClick={formId ? undefined : onContinue}
-          disabled={isContinueDisabled}
-          className="h-auto gap-2 rounded-sm border border-[#8E6A24] bg-[#8E6A24] px-5 py-2 font-body text-xs font-medium text-[#F7F4ED] shadow-none hover:bg-[#6F5016]"
-        >
-          {continueLabel}
-          <ArrowRight className="size-4" />
-        </Button>
-      </div>
-    </footer>
+      <Button
+        type={formId ? "submit" : "button"}
+        form={formId}
+        onClick={formId ? undefined : onContinue}
+        disabled={isContinueDisabled}
+        className="h-auto gap-2 rounded-sm border border-[#8E6A24] bg-[#8E6A24] px-5 py-2 font-body text-xs font-medium text-[#F7F4ED] shadow-none hover:bg-[#6F5016]"
+      >
+        {continueLabel}
+        <ArrowRight className="size-4" />
+      </Button>
+    </>
   );
 }

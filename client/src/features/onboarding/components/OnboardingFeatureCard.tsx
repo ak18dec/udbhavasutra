@@ -27,7 +27,7 @@ export function OnboardingFeatureCard({
           {title}
         </h3>
 
-        <p className="font-body text-xs leading-relaxed text-[#463E33]">
+        <p className="font-body text-xs leading-normal text-[#463E33]">
           {description}
         </p>
       </div>

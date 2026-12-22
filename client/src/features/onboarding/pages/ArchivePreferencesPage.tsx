@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
+
+import { Checkbox } from "@/components/ui/checkbox";
+
 import { OnboardingStepContainer } from "../components/OnboardingStepContainer";
 import { OnboardingFooter } from "../components/OnboardingFooter";
-import { useNavigate } from "react-router";
 
 const preferences = [
   {
@@ -53,72 +56,75 @@ export function ArchivePreferencesPage() {
     );
   };
 
+  const handleContinue = () => {
+    console.log("Archive preferences:", selectedPreferences);
+    navigate("/onboarding/review");
+  };
+
   return (
-    <>
-      <OnboardingStepContainer>
-        <section className="flex flex-col gap-6 rounded border border-light-surface-3 bg-light-surface p-6 sm:p-8">
-          <div className="flex flex-col gap-2">
-            <span className="font-eyebrow text-eyebrow uppercase text-light-gilt-2">
-              Step 06 of 08 · Initial Focus
-            </span>
+    <OnboardingStepContainer
+      step={6}
+      title="Archive Preferences"
+      description="Choose what you want to focus on preserving first. This tailors your starting dashboard without restricting any features later."
+      footer={
+        <OnboardingFooter
+          backTo="/onboarding/connections"
+          onContinue={handleContinue}
+        />
+      }
+    >
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-sm font-medium text-light-on-surface">
+            Choose archive areas
+          </h3>
 
-            <h1 className="font-display text-display-2-mobile text-light-on-surface md:text-display-2">
-              Archive Preferences
-            </h1>
+          <span className="shrink-0 font-sans text-[10px] text-light-text-2">
+            {selectedPreferences.length} of {preferences.length} selected
+          </span>
+        </div>
 
-            <p className="max-w-prose font-body text-body-md text-light-text-2">
-              Choose what you want to focus on preserving first. This tailors
-              your starting dashboard without restricting any features later.
-            </p>
-          </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {preferences.map((preference) => {
+            const isSelected = selectedPreferences.includes(preference.id);
+            const checkboxId = `preference-${preference.id}`;
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {preferences.map((preference) => {
-              const isSelected = selectedPreferences.includes(preference.id);
-
-              return (
-                <label
-                  key={preference.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded border p-4 transition-colors ${
+            return (
+              <label
+                key={preference.id}
+                htmlFor={checkboxId}
+                className={`
+                  flex cursor-pointer items-center gap-3 rounded-sm border p-4
+                  transition-colors duration-150
+                  ${
                     isSelected
-                      ? "border-light-primary bg-light-surface-2"
+                      ? "border-primary bg-background"
                       : "border-light-surface-3 bg-light-bg-2 hover:border-light-primary/60"
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    checked={isSelected}
-                    onChange={() => togglePreference(preference.id)}
-                    className="mt-1 rounded border-light-surface-3 text-light-primary focus:ring-0 focus:ring-offset-0"
-                  />
+                  }
+                `}
+              >
+                <Checkbox
+                  id={checkboxId}
+                  checked={isSelected}
+                  onCheckedChange={() => togglePreference(preference.id)}
+                  className="shrink-0"
+                  aria-label={`Select ${preference.title}`}
+                />
 
-                  <span className="flex flex-col gap-1">
-                    <span className="font-nav text-nav-link text-light-on-surface">
-                      {preference.title}
-                    </span>
-
-                    <span className="font-body text-nav-link text-light-text-2">
-                      {preference.description}
-                    </span>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <span className="cursor-pointer font-nav text-nav-link font-medium text-light-on-surface">
+                    {preference.title}
                   </span>
-                </label>
-              );
-            })}
-          </div>
-        </section>
-      </OnboardingStepContainer>
 
-      <OnboardingFooter
-        backTo="/onboarding/connections"
-        onContinue={() => {
-          // Persist selectedPreferences when onboarding state is connected.
-          navigate("/onboarding/review");
-        }}
-      >
-        <span className="hidden font-mono text-mono-kbd text-light-text-2 sm:inline">
-          {selectedPreferences.length} areas selected
-        </span>
-      </OnboardingFooter>
-    </>
+                  <span className="font-body text-nav-link leading-normal text-light-text-2">
+                    {preference.description}
+                  </span>
+                </div>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+    </OnboardingStepContainer>
   );
 }

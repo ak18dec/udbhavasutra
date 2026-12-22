@@ -18,23 +18,20 @@ export function PersonalDetailsPage() {
   };
 
   return (
-    <div className="flex min-h-full flex-col">
-      <OnboardingStepContainer
+    <OnboardingStepContainer
         step={2}
         title="About You"
         description="Your profile anchors the center of your family archive. Start with the details you know."
+        footer={
+          <OnboardingFooter
+            backTo="/onboarding"
+            formId="personal-details-form"
+            backLabel="Back"
+            continueLabel="Continue"
+          />
+        }
       >
-        <PersonalDetailsForm onSubmit={handleSubmit} />
+        <PersonalDetailsForm formId="personal-details-form" onSubmit={handleSubmit} />
       </OnboardingStepContainer>
-
-      <div className="mt-auto pt-6">
-        <OnboardingFooter
-          backTo="/onboarding"
-          formId="personal-details-form"
-          backLabel="Back"
-          continueLabel="Continue"
-        />
-      </div>
-    </div>
   );
 }

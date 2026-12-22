@@ -15,6 +15,7 @@ export interface PersonalDetails {
 }
 
 interface PersonalDetailsFormProps {
+  formId?: string;
   onSubmit: (details: PersonalDetails) => void;
 }
 
@@ -38,6 +39,7 @@ const optionalClassName =
   "font-mono text-[10.5px] font-normal normal-case tracking-normal text-[#716756]";
 
 export function PersonalDetailsForm({
+  formId,
   onSubmit,
 }: PersonalDetailsFormProps) {
   const [details, setDetails] =
@@ -59,7 +61,7 @@ export function PersonalDetailsForm({
   };
 
   return (
-    <form id="personal-details-form" onSubmit={handleSubmit}>
+    <form id={formId} onSubmit={handleSubmit}>
       <div className="flex flex-col gap-6">
         {/* Profile Photograph */}
         <ProfilePhotoUpload
