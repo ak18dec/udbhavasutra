@@ -15,7 +15,7 @@ const eyebrow =
 
 export function GraphPreview() {
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+    <div className="overflow-hidden rounded-lg border border-border bg-background-secondary shadow-sm">
       <div className="flex min-h-12 flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-border bg-muted/50 px-4 py-3 sm:px-5">
         <span className={eyebrow}>Focus: Vikram Deshmukh</span>
         <span className="font-mono text-[10px] text-muted-foreground">

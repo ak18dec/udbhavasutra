@@ -337,6 +337,7 @@
 
   /* Semantic Colors */
   --color-background: var(--background);
+  --color-background-secondary: var(--secondary);
   --color-foreground: var(--foreground);
 
   --color-card: var(--card);
@@ -347,6 +348,8 @@
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-gilt-strong: var(--color-gilt-strong);
+  --color-tertiary: var(--text-tertiary);
 
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);

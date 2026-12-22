@@ -58,7 +58,7 @@ const steps = [
     number: 'Step 2',
     title: 'Connect Your Generations',
     description:
-      'Add parents, siblings, spouses, and extended relatives—or link existing individuals as your family graph grows.',
+      'Add parents, siblings, spouses, and extended relatives or link existing individuals as your family graph grows.',
   },
   {
     number: 'Step 3',
@@ -98,7 +98,7 @@ const eyebrow =
   'font-sans text-[10px] font-medium uppercase tracking-[0.18em] leading-relaxed text-primary'
 
 const sectionTitle =
-  'font-display text-balance text-4xl font-medium leading-[1.08] tracking-tight text-foreground sm:text-5xl'
+  'font-display text-balance text-4xl font-medium text-foreground sm:text-5xl'
 
 const card =
   'flex flex-col justify-between gap-6 rounded-lg border border-border bg-card p-5 sm:p-6'
@@ -118,7 +118,7 @@ export function LandingPage() {
           <h1 className="text-balance font-display text-[clamp(41px,7.3vw,82px)] font-medium leading-[0.98] tracking-tight text-foreground">
             Every Family Has a Story.
             <br />
-            <em className="font-medium not-italic text-primary">
+            <em className="font-medium italic text-gilt-strong">
               Make Sure It Lives On.
             </em>
           </h1>
@@ -153,7 +153,7 @@ export function LandingPage() {
       {/* Vision */}
       <section
         id="vision"
-        className="border-y border-border bg-muted/30 px-5 py-14 sm:px-7 sm:py-17.5"
+        className="border-y border-border bg-background-secondary px-5 py-14 sm:px-7 sm:py-17.5"
       >
         <div className="mx-auto flex max-w-190 flex-col items-center gap-4.5 text-center">
           <span className={eyebrow}>Why Udbhavasutra Exists</span>
@@ -171,7 +171,7 @@ export function LandingPage() {
 
           <p className="max-w-170 text-[13px] leading-[1.75] text-muted-foreground sm:text-sm">
             Udbhavasutra gives your family one private, enduring space to bring
-            those pieces together—connecting people, places, traditions, and
+            those pieces together connecting people, places, traditions, and
             lived stories so nothing important is lost.
           </p>
         </div>
@@ -222,7 +222,7 @@ export function LandingPage() {
       {/* How it works */}
       <section
         id="how-it-works"
-        className="border-y border-border bg-muted/30 py-14 sm:py-17"
+        className="border-y border-border bg-background-secondary py-14 sm:py-17"
       >
         <div className={`${sectionContainer} flex flex-col gap-6 sm:gap-8`}>
           <div className="mx-auto flex max-w-190 flex-col items-center gap-2.5 text-center">
@@ -313,7 +313,7 @@ export function LandingPage() {
           <h2 className="text-balance font-display text-[clamp(48px,7vw,78px)] font-medium leading-[0.98] tracking-tight text-foreground">
             Your Family&apos;s Story
             <br />
-            <em className="font-medium not-italic text-primary">
+            <em className="font-medium italic text-gilt-strong">
               Starts With You.
             </em>
           </h2>

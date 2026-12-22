@@ -13,22 +13,19 @@ function BrandMark() {
       aria-hidden="true"
     >
       <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        className="size-6 stroke-current"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M12 12V5m0 7 6-4m-6 4-6-4m6 4v7m-6-7 6 4m-6-4-6 4" />
-        <circle cx="12" cy="4" r="2" />
-        <circle cx="5" cy="8" r="2" />
-        <circle cx="19" cy="8" r="2" />
-        <circle cx="12" cy="20" r="2" />
-        <circle cx="5" cy="17" r="2" />
-        <circle cx="19" cy="17" r="2" />
-        <circle cx="12" cy="12" r="2" />
-      </svg>
+          viewBox="0 0 24 24"
+          fill="none"
+          className="size-4.75 stroke-current stroke-[1.2]"
+        >
+          <path d="M12 12V5m0 7 6-4m-6 4-6-4m6 4v7m0-7 6 4m-6-4-6 4" />
+          <circle cx="12" cy="4" r="2" />
+          <circle cx="5" cy="8" r="2" />
+          <circle cx="19" cy="8" r="2" />
+          <circle cx="12" cy="20" r="2" />
+          <circle cx="5" cy="17" r="2" />
+          <circle cx="19" cy="17" r="2" />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
     </span>
   )
 }

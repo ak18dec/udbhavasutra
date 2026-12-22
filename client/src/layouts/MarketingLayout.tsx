@@ -1,6 +1,7 @@
 import { Link, Outlet } from 'react-router'
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '../app/providers/AppProviders'
+import { AppLogo } from '@/components/shared/AppLogo'
 
 const navigation = [
   { label: 'Our Vision', href: '#vision' },
@@ -21,36 +22,11 @@ export function MarketingLayout() {
     >
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-[1720px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-16 w-full max-w-310 items-center justify-between px-5 sm:px-8">
           {/* Brand */}
-          <Link
-            to="/"
-            aria-label="Udbhavasutra home"
+          <AppLogo 
             className="flex shrink-0 items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-foreground"
-          >
-            <span className="flex size-9 items-center justify-center text-primary">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                className="size-8"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 12V5m0 7 6-4m-6 4-6-4m6 4v7m0-7 6 4m-6-4-6 4" />
-                <circle cx="12" cy="4" r="2" />
-                <circle cx="5" cy="8" r="2" />
-                <circle cx="19" cy="8" r="2" />
-                <circle cx="12" cy="20" r="2" />
-                <circle cx="5" cy="17" r="2" />
-                <circle cx="19" cy="17" r="2" />
-                <circle cx="12" cy="12" r="2" />
-              </svg>
-            </span>
-            <span>Udbhavasutra</span>
-          </Link>
+          />
 
           {/* Desktop Navigation */}
           <nav
@@ -61,7 +37,7 @@ export function MarketingLayout() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
               </a>
@@ -86,14 +62,14 @@ export function MarketingLayout() {
 
             <Link
               to="/login"
-              className="hidden text-sm font-medium text-foreground transition-colors hover:text-primary sm:inline-flex"
+              className="hidden text-xs font-medium text-foreground transition-colors hover:text-primary sm:inline-flex"
             >
               Sign In
             </Link>
 
             <Link
               to="/onboarding"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <span className="hidden sm:inline">
                 Start Your Family Story
@@ -110,21 +86,21 @@ export function MarketingLayout() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-card">
-        <div className="mx-auto flex w-full max-w-[1720px] flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
+      <footer className="border-t border-border bg-background-secondary">
+        <div className="mx-auto flex w-full max-w-310 flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
           {/* Footer Brand */}
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-baseline gap-x-2">
               <span className="font-display text-xl font-semibold text-foreground">
                 Udbhavasutra
               </span>
-              <span className="font-serif text-sm italic text-muted-foreground">
+              <span className="font-serif text-xs italic text-muted-foreground">
                 · Every origin has a story.
               </span>
             </div>
 
-            <p className="text-xs text-muted-foreground">
-              Preserving Roots. Connecting Generations. © 2026 Udbhavasutra.
+            <p className="text-[11px] text-tertiary">
+              Preserving Roots. Connecting Generations. © 2026 Udbhavasutra
             </p>
           </div>
 
@@ -137,7 +113,7 @@ export function MarketingLayout() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+                className="text-xs transition-colors hover:text-foreground"
               >
                 {item.label}
               </a>
@@ -145,21 +121,21 @@ export function MarketingLayout() {
 
             <a
               href="#contact"
-              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="text-xs transition-colors hover:text-foreground"
             >
               Contact
             </a>
 
             <a
               href="#privacy"
-              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="text-xs transition-colors hover:text-foreground"
             >
               Privacy Policy
             </a>
 
             <a
               href="#terms"
-              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="text-xs transition-colors hover:text-foreground"
             >
               Terms
             </a>
