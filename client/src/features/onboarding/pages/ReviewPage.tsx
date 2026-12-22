@@ -1,8 +1,8 @@
-import { Info } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 
 import { OnboardingStepContainer } from "../components/OnboardingStepContainer";
 import { OnboardingFooter } from "../components/OnboardingFooter";
+import { OnboardingNotice } from "../components/OnboardingNotice";
 
 const reviewSections = [
   {
@@ -96,23 +96,13 @@ export function ReviewArchivePage() {
             </div>
           ))}
         </div>
-
-        <div className="flex items-start gap-2.5 rounded-sm border border-chart-2 bg-background 2 p-2">
-          <Info
-            size={16}
-            className="mt-0.5 shrink-0 text-light-semantic"
-            aria-hidden="true"
-            stroke="var(--chart-2)"
-          />
-
-          <p className="font-body text-nav-link leading-normal text-light-text-2">
-            <strong className="text-light-on-surface">
-              Unconfirmed records stay clearly marked.
-            </strong>{" "}
-            Any relationship or date marked unconfirmed will remain labeled
-            as unconfirmed until you verify it later.
-          </p>
-        </div>
+        <OnboardingNotice>
+          <strong className="font-semibold text-[#1C1813]">
+            Unconfirmed records stay clearly marked.
+          </strong>{" "}
+          Any relationship or date marked unconfirmed will remain labeled
+          as unconfirmed until you verify it later.
+        </OnboardingNotice>
       </div>
     </OnboardingStepContainer>
   );

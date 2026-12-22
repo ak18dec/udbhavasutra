@@ -1,14 +1,11 @@
 import { useNavigate } from "react-router";
 
 import {
-  ArrowRight,
   Brain,
   FolderOpen,
   GitBranch,
   Images,
 } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
 
 import { OnboardingFeatureCard } from "@/features/onboarding/components/OnboardingFeatureCard";
 import { OnboardingNotice } from "@/features/onboarding/components/OnboardingNotice";
@@ -39,7 +36,6 @@ const features = [
     title: "Family Intelligence",
     description:
       "Discover kinship paths, shared origins, and hereditary health patterns across generations.",
-    accent: true,
   },
 ];
 
@@ -81,7 +77,6 @@ export function WelcomePage() {
             icon={feature.icon}
             title={feature.title}
             description={feature.description}
-            accent={feature.accent}
           />
         ))}
       </div>

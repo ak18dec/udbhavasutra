@@ -71,7 +71,7 @@ const steps = [
 const familyStories = [
   {
     generation: "Generation 2 · Elder's Chronicle",
-    title: 'Raghavan Deshmukh (1936–2018)',
+    title: 'Raghavan Deshmukh',
     description:
       '“When we moved from Satara to Pune in 1954, all we carried were two trunks of books and a brass lamp my mother lit every evening.”',
     note: 'Oral History Recording · 2016',

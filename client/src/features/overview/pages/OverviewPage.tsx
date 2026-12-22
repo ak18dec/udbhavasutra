@@ -187,7 +187,7 @@ export function OverviewPage() {
               key={metric.label}
             >
               <strong
-                className={`font-display text-3xl font-semibold leading-none tabular-nums sm:text-4xl ${
+                className={`font-serif text-3xl font-normal leading-none tabular-nums sm:text-4xl ${
                   metric.featured ? 'text-primary' : 'text-card-foreground'
                 }`}
               >
@@ -297,7 +297,7 @@ export function OverviewPage() {
             <article className="plate p-4">
               <header className="flex items-center justify-between gap-2">
                 <h2 className="font-display text-lg font-semibold text-card-foreground">
-                  Your Profile: 82%
+                  Your Profile: <span className="font-serif font-normal">82%</span>
                 </h2>
 
                 <Link
@@ -378,7 +378,7 @@ export function OverviewPage() {
 
             <div className="mt-3 grid grid-cols-3 gap-2">
               <div className="flex min-h-[68px] flex-col justify-center gap-1 border border-border bg-secondary p-2">
-                <strong className="font-display text-2xl font-semibold leading-none text-card-foreground">
+                <strong className="font-serif text-xl font-normal leading-none text-card-foreground">
                   18
                 </strong>
                 <span className="text-[9px] uppercase tracking-wider text-muted-foreground">
@@ -387,7 +387,7 @@ export function OverviewPage() {
               </div>
 
               <div className="flex min-h-[68px] flex-col justify-center gap-1 border border-border bg-secondary p-2">
-                <strong className="font-display text-2xl font-semibold leading-none text-card-foreground">
+                <strong className="font-serif text-xl font-normal leading-none text-card-foreground">
                   11
                 </strong>
                 <span className="text-[9px] uppercase tracking-wider text-muted-foreground">
@@ -396,7 +396,7 @@ export function OverviewPage() {
               </div>
 
               <div className="flex min-h-[68px] flex-col justify-center gap-1 border border-border bg-secondary p-2">
-                <strong className="font-display text-2xl font-semibold leading-none text-(--color-vermilion)">
+                <strong className="font-serif text-xl font-normal leading-none text-(--color-vermilion)">
                   3
                 </strong>
                 <span className="text-[9px] uppercase tracking-wider text-muted-foreground">

@@ -11,14 +11,11 @@ export function OnboardingFeatureCard({
   icon: Icon,
   title,
   description,
-  accent = false,
 }: OnboardingFeatureCardProps) {
   return (
-    <div className="flex items-start gap-3 rounded border border-[#E5DCCB] bg-[#EBE4D6] p-4">
+    <div className="flex items-start gap-3 rounded-sm border border-[#E5DCCB] bg-[#EBE4D6] p-4">
       <Icon
-        className={`mt-0.5 size-4 shrink-0 ${
-          accent ? "text-[#3F6F5C]" : "text-[#6F5016]"
-        }`}
+        className="mt-0.5 size-4 shrink-0 text-gilt-strong"
         aria-hidden="true"
       />
 
