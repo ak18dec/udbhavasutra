@@ -368,7 +368,7 @@ export function DirectoryPage() {
               People &amp; Lineage Registry
             </h1>
 
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
               Search names, relationships, blood groups and places, or explore
               a family branch.
             </p>

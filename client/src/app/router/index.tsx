@@ -27,6 +27,7 @@ import { FamilyConnectionsPage } from "@/features/onboarding/pages/FamilyConnect
 import { ArchivePreferencesPage } from "@/features/onboarding/pages/ArchivePreferencesPage";
 import { ReviewArchivePage } from "@/features/onboarding/pages/ReviewPage";
 import { CompletionPage } from "@/features/onboarding/pages/CompletionPage";
+import { FamilyTimelinePage } from "@/features/timeline/pages/FamilyTimelinePage";
 
 // Temporary 404 page
 function NotFoundPage() {
@@ -147,7 +148,7 @@ export const router = createBrowserRouter([
           },
           {
             path: 'timeline',
-            Component: NotFoundPage, //FamilyTimelinePage,
+            Component: FamilyTimelinePage,
             handle: { breadcrumb: 'Family Timeline' },
           },
           {
