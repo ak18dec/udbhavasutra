@@ -2,24 +2,12 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import {
   ArrowLeftRight,
-  ArrowRight,
   GitBranch,
 } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-
-const personOptions = [
-  'Aarav Deshmukh',
-  'Devika Rao',
-  'Vikram Deshmukh',
-  'Raghavan Deshmukh',
-  'Vasudha Rao',
-  'Anjali Rao',
-  'Meera Deshmukh',
-  'Rohan Kulkarni',
-]
+import { PersonAutocomplete } from '@/components/shared/PersonAutocomplete'
 
 type RelationshipKind =
   | 'self'
@@ -302,13 +290,6 @@ export function ConnectionsPage() {
           </p>
         </section>
 
-        {/* Person selection */}
-        <datalist id="relationship-person-options">
-          {personOptions.map((person) => (
-            <option key={person} value={person} />
-          ))}
-        </datalist>
-
         <form
           onSubmit={analyzeConnection}
           className="grid grid-cols-1 items-center gap-4 rounded-xl border border-border bg-card p-4 shadow-sm md:grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)_auto]"
@@ -318,14 +299,13 @@ export function ConnectionsPage() {
               Person A
             </span>
 
-            <Input
-              list="relationship-person-options"
+            <PersonAutocomplete
               value={personA}
-              onChange={(event) => {
-                setPersonA(event.target.value)
+              onValueChange={(value) => {
+                setPersonA(value)
                 clearResult()
               }}
-              aria-label="Person A"
+              ariaLabel="Person A"
               placeholder="Search family member"
             />
 
@@ -354,14 +334,13 @@ export function ConnectionsPage() {
               Person B
             </span>
 
-            <Input
-              list="relationship-person-options"
+            <PersonAutocomplete
               value={personB}
-              onChange={(event) => {
-                setPersonB(event.target.value)
+              onValueChange={(value) => {
+                setPersonB(value)
                 clearResult()
               }}
-              aria-label="Person B"
+              ariaLabel="Person B"
               placeholder="Search family member"
             />
 
@@ -533,7 +512,6 @@ export function ConnectionsPage() {
                 className="mt-auto w-full"
               >
                 Explore in Family Explorer
-                <ArrowRight className="ml-2 size-4" />
               </Button>
             </aside>
           </div>
