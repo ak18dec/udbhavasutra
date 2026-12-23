@@ -11,11 +11,28 @@ import {
   Users,
 } from 'lucide-react'
 
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
+
 import { familyMembers, type FamilyMember } from '../data/peopleData'
-// import '../../../styles/app-pages.css'
 
 const segments = [
   { id: 'all', label: 'All', count: 48 },
@@ -28,9 +45,6 @@ const segments = [
 type Segment = (typeof segments)[number]['id']
 type View = 'grid' | 'table'
 type Provenance = 'all' | 'verified' | 'self-reported' | 'review'
-
-const selectClassName =
-  'h-10 w-full min-w-0 rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30'
 
 function getStatusClass(status: string) {
   switch (status) {
@@ -55,6 +69,36 @@ function MemberStatus({ status }: { status: string }) {
   )
 }
 
+function MemberAvatar({
+  person,
+  isAwaitingReview,
+  size = 'default',
+}: {
+  person: FamilyMember
+  isAwaitingReview: boolean
+  size?: 'default' | 'small'
+}) {
+  return (
+    <Avatar
+      className={`shrink-0 rounded-full border ${
+        size === 'small' ? 'size-8' : 'size-11'
+      } ${
+        isAwaitingReview
+          ? 'border-dashed border-amber-600/50 bg-amber-600/5 text-amber-700 dark:text-amber-400'
+          : 'border-primary/30 bg-primary/5 text-primary'
+      }`}
+    >
+      <AvatarFallback
+        className={`rounded-full bg-transparent font-semibold ${
+          size === 'small' ? 'font-mono text-xs' : 'text-sm'
+        }`}
+      >
+        {person.initials}
+      </AvatarFallback>
+    </Avatar>
+  )
+}
+
 function MemberCard({ person }: { person: FamilyMember }) {
   const isSelf = person.id === 'aarav'
   const isAwaitingReview = person.status === 'Awaiting Review'
@@ -76,15 +120,10 @@ function MemberCard({ person }: { person: FamilyMember }) {
             aria-label={`View ${person.name}`}
             className="flex min-w-0 items-center gap-3"
           >
-            <span
-              className={`grid size-11 shrink-0 place-items-center rounded-full border text-sm font-semibold ${
-                isAwaitingReview
-                  ? 'border-dashed border-amber-600/50 bg-amber-600/5 text-amber-700 dark:text-amber-400'
-                  : 'border-primary/30 bg-primary/5 text-primary'
-              }`}
-            >
-              {person.initials}
-            </span>
+            <MemberAvatar
+              person={person}
+              isAwaitingReview={isAwaitingReview}
+            />
 
             <span className="min-w-0">
               <strong className="block truncate font-display text-base font-semibold text-foreground transition-colors hover:text-primary">
@@ -115,7 +154,9 @@ function MemberCard({ person }: { person: FamilyMember }) {
             </span>
             <p
               className={`font-mono text-sm font-medium ${
-                isAwaitingReview ? 'text-amber-700 dark:text-amber-400' : 'text-primary'
+                isAwaitingReview
+                  ? 'text-amber-700 dark:text-amber-400'
+                  : 'text-primary'
               }`}
             >
               {person.completeness}%
@@ -161,9 +202,9 @@ function MemberCard({ person }: { person: FamilyMember }) {
 function DirectoryTable({ people }: { people: FamilyMember[] }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-border bg-card">
-      <table className="w-full min-w-[850px] border-collapse text-left">
-        <thead>
-          <tr className="border-b border-border bg-muted/40">
+      <Table className="min-w-212.5">
+        <TableHeader>
+          <TableRow className="border-b border-border bg-muted/40 hover:bg-muted/40">
             {[
               'Individual',
               'Relationship',
@@ -172,64 +213,71 @@ function DirectoryTable({ people }: { people: FamilyMember[] }) {
               'Completeness',
               'Provenance',
             ].map((heading) => (
-              <th
+              <TableHead
                 key={heading}
                 className="h-11 px-4 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
               >
                 {heading}
-              </th>
+              </TableHead>
             ))}
-          </tr>
-        </thead>
+          </TableRow>
+        </TableHeader>
 
-        <tbody>
-          {people.map((person) => (
-            <tr
-              key={person.id}
-              className="border-b border-border/70 transition-colors last:border-0 hover:bg-muted/30"
-            >
-              <td className="px-4 py-3">
-                <Link
-                  to={`/app/family/individual/${person.id}`}
-                  className="flex items-center gap-3 font-medium text-foreground hover:text-primary"
-                >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-primary/20 bg-primary/5 font-mono text-xs text-primary">
-                    {person.initials}
+        <TableBody>
+          {people.map((person) => {
+            const isAwaitingReview =
+              person.status === 'Awaiting Review'
+
+            return (
+              <TableRow
+                key={person.id}
+                className="border-b border-border/70 transition-colors last:border-0 hover:bg-muted/30"
+              >
+                <TableCell className="px-4 py-3">
+                  <Link
+                    to={`/app/family/individual/${person.id}`}
+                    className="flex items-center gap-3 font-medium text-foreground hover:text-primary"
+                  >
+                    <MemberAvatar
+                      person={person}
+                      isAwaitingReview={isAwaitingReview}
+                      size="small"
+                    />
+                    <span className="text-sm">{person.name}</span>
+                  </Link>
+                </TableCell>
+
+                <TableCell className="px-4 py-3 text-sm text-muted-foreground">
+                  {person.relation}
+                </TableCell>
+
+                <TableCell className="px-4 py-3 text-sm text-muted-foreground">
+                  {person.location}
+                </TableCell>
+
+                <TableCell className="px-4 py-3 text-sm text-foreground">
+                  {person.bloodGroup}
+                </TableCell>
+
+                <TableCell className="px-4 py-3">
+                  <span className="font-mono text-sm text-primary">
+                    {person.completeness}%
                   </span>
-                  <span className="text-sm">{person.name}</span>
-                </Link>
-              </td>
+                </TableCell>
 
-              <td className="px-4 py-3 text-sm text-muted-foreground">
-                {person.relation}
-              </td>
-
-              <td className="px-4 py-3 text-sm text-muted-foreground">
-                {person.location}
-              </td>
-
-              <td className="px-4 py-3 text-sm text-foreground">
-                {person.bloodGroup}
-              </td>
-
-              <td className="px-4 py-3">
-                <span className="font-mono text-sm text-primary">
-                  {person.completeness}%
-                </span>
-              </td>
-
-              <td className="px-4 py-3">
-                <MemberStatus status={person.status} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                <TableCell className="px-4 py-3">
+                  <MemberStatus status={person.status} />
+                </TableCell>
+              </TableRow>
+            )
+          })}
+        </TableBody>
+      </Table>
     </div>
   )
 }
 
-export function   DirectoryPage() {
+export function DirectoryPage() {
   const [query, setQuery] = useState('')
   const [generation, setGeneration] = useState('all')
   const [provenance, setProvenance] = useState<Provenance>('all')
@@ -289,10 +337,25 @@ export function   DirectoryPage() {
     generation !== 'all' ||
     provenance !== 'all' ||
     segment !== 'all'
+  
+  const generationFilters = [
+    { value: 'all', label: 'All Generations (G1–G4)' },
+    { value: 'G1', label: 'G1 · Great-Grandparents' },
+    { value: 'G2', label: 'G2 · Grandparents' },
+    { value: 'G3', label: 'G3 · Parents' },
+    { value: 'G4', label: 'G4 · Current Generation' },
+  ]
+
+  const provenanceFilters = [
+    { value: 'all', label: 'All Provenance States' },
+    { value: 'verified', label: 'Verified Only' },
+    { value: 'self-reported', label: 'Self-reported' },
+    { value: 'review', label: 'Inferred / Awaiting Review' },
+  ]
 
   return (
     <main className="min-h-[calc(100vh-4rem)]">
-      <div className="mx-auto flex w-full max-w-[1420px] flex-col gap-5 px-4 py-6 sm:px-6 lg:px-7 lg:py-8">
+      <div className="mx-auto flex w-full max-w-355 flex-col gap-5 px-4 py-6 sm:px-6 lg:px-7 lg:py-8">
         {/* Page heading */}
         <section className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-end">
           <div className="space-y-2">
@@ -357,44 +420,59 @@ export function   DirectoryPage() {
                 placeholder="Search names, relationships, blood groups or locations..."
                 value={query}
                 onChange={(event) => setQuery(event.currentTarget.value)}
-                className="h-10 pl-9 text-sm"
+                className="pl-9 text-sm"
               />
             </div>
 
-            <label className="space-y-1">
-              <span className="sr-only">Filter by generation</span>
-              <select
-                className={selectClassName}
-                value={generation}
-                onChange={(event) => setGeneration(event.currentTarget.value)}
-              >
-                <option value="all">All Generations (G1–G4)</option>
-                <option value="G1">G1 · Great-Grandparents</option>
-                <option value="G2">G2 · Grandparents</option>
-                <option value="G3">G3 · Parents</option>
-                <option value="G4">G4 · Current Generation</option>
-              </select>
-            </label>
+            {/* Generation filter */}
+            <Select 
+              items={generationFilters} 
+              value={generation} 
+              onValueChange={(value) => setGeneration(value ?? 'all')}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Select generation" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {generationFilters.map((generation) => (
+                    <SelectItem key={generation.value} value={generation.value}>
+                      {generation.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
 
-            <label className="space-y-1">
-              <span className="sr-only">Filter by verification status</span>
-              <select
-                className={selectClassName}
-                value={provenance}
-                onChange={(event) =>
-                  setProvenance(event.currentTarget.value as Provenance)
-                }
-              >
-                <option value="all">All Provenance States</option>
-                <option value="verified">Verified Only</option>
-                <option value="self-reported">Self-reported</option>
-                <option value="review">Inferred / Awaiting Review</option>
-              </select>
-            </label>
+            {/* Provenance filter */}
+            <Select
+              items={provenanceFilters}
+              value={provenance}
+              onValueChange={(value) =>
+                setProvenance((value ?? 'all') as Provenance)
+              }
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Select provenance" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {provenanceFilters.map((provenance) => (
+                    <SelectItem key={provenance.value} value={provenance.value}>
+                      {provenance.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Quick filters */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Quick directory filters"
+          >
             {segments.map(({ id, label, count }) => {
               const isActive = segment === id
               const isReview = id === 'review'
@@ -416,7 +494,9 @@ export function   DirectoryPage() {
                   }`}
                 >
                   {label}
-                  <span className="ml-1 font-mono opacity-70">{count}</span>
+                  <span className="ml-1 font-mono opacity-70">
+                    {count}
+                  </span>
                 </Button>
               )
             })}
@@ -425,6 +505,7 @@ export function   DirectoryPage() {
 
         {/* Results summary */}
         <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="flex items-center gap-1 text-xs text-muted-foreground h-8">
           <p className="text-xs text-muted-foreground" aria-live="polite">
             Showing{' '}
             <span className="font-semibold text-foreground">
@@ -432,6 +513,7 @@ export function   DirectoryPage() {
             </span>{' '}
             {filteredPeople.length === 1 ? 'individual' : 'individuals'}
           </p>
+          </span>
 
           {hasActiveFilters && (
             <Button
