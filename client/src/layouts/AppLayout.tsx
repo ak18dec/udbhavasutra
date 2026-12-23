@@ -1,14 +1,8 @@
-// import { useState } from 'react'
 import { Fragment } from 'react'
 import type { CSSProperties } from 'react'
-import { Outlet, useLocation, Link, useMatches } from 'react-router'
-import type { UIMatch } from 'react-router'
-
-// import { useTheme } from '../app/providers/AppProviders'
+import { Outlet, Link, useMatches } from 'react-router'
 
 import AppSidebar from '../components/shared/AppSidebar'
-// import AppTopbarActions from '../components/shared/AppTopbarActions'
-// import GlobalSearch from '../components/shared/GlobalSearch'
 
 import {
   SidebarInset,
@@ -28,64 +22,11 @@ import { Separator } from '@/components/ui/separator'
 
 import '../styles/app.css'
 
-const routeLabels: Record<string, string> = {
-  // Workspace
-  '/app': 'Overview',
-  '/app/profile': 'My Profile',
-
-  // Family
-  '/app/family/explorer': 'Family Explorer',
-  '/app/family/directory': 'People Directory',
-  '/app/family/connections': 'Relationships',
-  '/app/family/timeline': 'Family Timeline',
-  '/app/family/branches': 'Family Branches',
-
-  // Intelligence
-  '/app/intelligence/health': 'Family Health',
-  '/app/intelligence/insights': 'Family Insights',
-  '/app/intelligence/places': 'Places & Migration',
-  '/app/intelligence/reports': 'Family Reports',
-
-  // Archive
-  '/app/archive/sources': 'Data Sources',
-  '/app/archive/quality': 'Data Quality',
-  '/app/archive/preservation': 'Preservation',
-
-  // Administration
-  '/app/administration/collaborations': 'Collaborations',
-  '/app/administration/settings': 'Settings',
-}
-
 type BreadcrumbHandle = {
   breadcrumb: string
 }
 
-function getPageTitle(pathname: string) {
-  if (routeLabels[pathname]) {
-    return routeLabels[pathname]
-  }
-
-  const matchedRoute = Object.keys(routeLabels)
-    .filter((route) => route !== '/app')
-    .sort((a, b) => b.length - a.length)
-    .find(
-      (route) =>
-        pathname === route || pathname.startsWith(`${route}/`)
-    )
-
-  return matchedRoute
-    ? routeLabels[matchedRoute]
-    : 'Family Archive'
-}
-
 export function AppLayout() {
-  // const { theme, toggleTheme } = useTheme()
-  const { pathname } = useLocation()
-
-  // const [searchOpen, setSearchOpen] = useState(false)
-
-  const pageTitle = getPageTitle(pathname)
-
   const matches = useMatches()
 
   const breadcrumbs = matches

@@ -2,10 +2,10 @@ import { Link } from 'react-router'
 import './overview.css'
 
 const metrics = [
-  { value: '48', label: 'Family members' },
-  { value: '4', label: 'Known generations' },
-  { value: '14', label: 'Direct ancestors' },
-  { value: '34', label: 'Extended family' },
+  { value: '48', label: 'Family members', featured: false },
+  { value: '4', label: 'Known generations', featured: false },
+  { value: '14', label: 'Direct ancestors', featured: false },
+  { value: '34', label: 'Extended family', featured: false },
   { value: '89 / 112', label: 'Verified relations', featured: true },
 ] as const
 

@@ -1,15 +1,13 @@
 
 import { useMemo, useState, type FormEvent } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link } from 'react-router';
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Eye,
   EyeOff,
   LockKeyhole,
   ShieldCheck,
-  Verified,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button'
@@ -17,10 +15,6 @@ import { Button } from '@/components/ui/button'
 type PassphraseStrength = 'Too short' | 'Good' | 'Strong';
 
 export function ResetPasswordPage() {
-  const [searchParams] = useSearchParams();
-
-  const email = searchParams.get('email');
-
   const [newPassphrase, setNewPassphrase] = useState('');
   const [confirmPassphrase, setConfirmPassphrase] = useState('');
 

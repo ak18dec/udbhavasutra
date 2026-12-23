@@ -184,9 +184,11 @@ export function ImmediateFamilyPage() {
               <div className="grid grid-cols-2 gap-2">
                 <Select
                   value={member.relationship}
-                  onValueChange={(value) =>
-                    updateMember(member.id, "relationship", value)
-                  }
+                  onValueChange={(value) => {
+                    if (value !== null) {
+                      updateMember(member.id, "relationship", value);
+                    }
+                  }}
                 >
                   <SelectTrigger>
                     <SelectValue placeholder="Relationship" />
